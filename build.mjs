@@ -333,7 +333,7 @@ function main() {
     for (const [orig, hashed] of pairs) {
       html = html.split(`"${orig}"`).join(`"${hashed}"`).split(`'${orig}'`).join(`'${hashed}'`);
     }
-    html = html.replace("<!--PP_MANIFEST-->", manifestScript);
+    html = html.replace("<!--PP_MANIFEST-->", () => manifestScript);
     writeFileSync(join(DIST, name), html);
     const buf = readFileSync(join(DIST, name));
     files[`site/${name}`] = { hashed: name, sha256: sha256(buf), bytes: buf.length };
