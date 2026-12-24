@@ -1,0 +1,18 @@
+{
+  "name": "probability-portal",
+  "version": "1.0.0",
+  "description": "Probability Theory & Applications - static educational portal with six-phase curriculum, rigor modes, Pyodide labs, Singapore case studies, printable worksheets and local-only mastery tracking. No backend, no network telemetry.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "verify": "node verify.mjs",
+    "assets": "python3 scripts/gen_assets.py",
+    "smoke": "python3 scripts/smoke_labs.py",
+    "serve": "python3 -m http.server 8765 --directory dist"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

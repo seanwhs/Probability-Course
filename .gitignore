@@ -1,0 +1,18 @@
+# Build output
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Never commit HTTrack mirror artifacts even if someone re-extracts the
+# reference archive inside this tree
+hts-cache/
+hts-log.txt
+*.whtt
+cdn-cgi/

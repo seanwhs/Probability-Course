@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" width="860" height="480" role="img" class="themed">
+<style>
+:root { --ink:#21242a; --soft:#4c5361; --accent:#0b6b63; --accent2:#b45309; --line:#ddd6cc; --panel:#ffffff; }
+@media (prefers-color-scheme: dark) { :root { --ink:#e9e7e2; --soft:#b8bdc7; --accent:#43b8ac; --accent2:#f0b352; --line:#2c333d; --panel:#1b2027; } }
+</style>
+
+<rect width="860" height="480" fill="var(--panel)" stroke="var(--line)" rx="10"/>
+<text x="30" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="bold" fill="var(--ink)">Service-window chain and its equilibrium</text>
+<text x="30" y="70" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="14.5" fill="var(--soft)">states (Normal, Busy, Backlogged) · transition probabilities are illustrative modeling parameters</text>
+<circle cx="200" cy="190" r="46" fill="var(--accent)" opacity="0.92"/>
+<text x="200" y="188" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">Normal</text>
+<text x="200" y="208" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13.5" fill="#ffffff">π = 0.567</text>
+<circle cx="620" cy="150" r="46" fill="var(--accent)" opacity="0.92"/>
+<text x="620" y="148" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">Busy</text>
+<text x="620" y="168" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13.5" fill="#ffffff">π = 0.254</text>
+<circle cx="560" cy="350" r="46" fill="var(--accent)" opacity="0.92"/>
+<text x="560" y="348" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">Backlogged</text>
+<text x="560" y="368" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13.5" fill="#ffffff">π = 0.179</text>
+<circle cx="200" cy="128" r="18" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="200" y="96" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="var(--soft)">0.85</text>
+<circle cx="672" cy="150" r="18" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="700" y="122" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="var(--soft)">0.60</text>
+<circle cx="620" cy="404" r="18" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="652" y="428" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="var(--soft)">0.70</text>
+<line x1="243" y1="172" x2="574" y2="151" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="408.5" cy="161.5" r="3.5" fill="var(--ink)"/>
+<text x="414.5" y="154.5" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="var(--accent2)">0.10</text>
+<line x1="228" y1="226" x2="522" y2="322" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="375.0" cy="274.0" r="3.5" fill="var(--ink)"/>
+<text x="381.0" y="267.0" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="var(--accent2)">0.05</text>
+<line x1="583" y1="193" x2="240" y2="178" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="411.5" cy="185.5" r="3.5" fill="var(--ink)"/>
+<text x="417.5" y="178.5" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="var(--accent2)">0.30</text>
+<line x1="598" y1="305" x2="640" y2="195" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="619.0" cy="250.0" r="3.5" fill="var(--ink)"/>
+<text x="625.0" y="243.0" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="var(--accent2)">0.10</text>
+<line x1="514" y1="350" x2="245" y2="208" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="379.5" cy="279.0" r="3.5" fill="var(--ink)"/>
+<text x="385.5" y="272.0" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="var(--accent2)">0.25</text>
+<text x="30" y="440" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="14.5" fill="var(--soft)">π = (0.567, 0.254, 0.179): nearly one shift in five is spent Backlogged — the ergodic theorem at work.</text>
+</svg>

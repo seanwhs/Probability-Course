@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://probability-portal.local/schemas/exams.schema.json",
+  "title": "Exam / problem bank",
+  "description": "One instance per phase: content/bank/phase-0N.problems.json. Exported to CSV by the build (id,phase,type,difficulty,tags,illustrative,stem,choices,answer,solution) and consumable by the runtime worksheet generator.",
+  "type": "object",
+  "required": ["schema", "phase", "title", "problems"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "pp.bank.v1" },
+    "phase": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "title": { "type": "string", "minLength": 5 },
+    "problems": { "type": "array", "minItems": 8, "items": { "$ref": "#/definitions/problem" } }
+  },
+  "definitions": {
+    "problem": {
+      "type": "object",
+      "required": ["id", "type", "difficulty", "tags", "stem", "answer", "solution"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^q-p[1-6]-[0-9]{2}$" },
+        "type": { "type": "string", "enum": ["numeric", "multiple-choice", "short-derivation"] },
+        "difficulty": { "type": "string", "enum": ["warm", "core", "stretch"] },
+        "tags": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "skill": {
+          "type": "string",
+          "enum": ["algebra.hs", "series.basic", "calc.single", "calc.multi", "mgf", "linear.algebra"]
+        },
+        "stem": { "type": "string", "minLength": 20, "description": "Markdown; may use $…$/$$…$$ math." },
+        "choices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": { "type": "string" },
+          "description": "Required for multiple-choice; first item is NOT necessarily correct (correct answer lives in `answer`)."
+        },
+        "answer": { "type": ["string", "number"], "description": "Exact answer, or the choice text for multiple-choice." },
+        "solution": { "type": "string", "minLength": 30, "description": "Stepwise worked solution (Markdown + math)." },
+        "illustrative": { "type": "boolean", "description": "True when the stem carries Singapore-context illustrative modeling parameters." },
+        "singaporeTheme": {
+          "type": "string",
+          "enum": ["transit.headway", "port.logistics", "clinic.screening", "service.counter", "skillsfuture.upskilling"]
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "multiple-choice" } } }, "then": { "required": ["choices"] } }
+      ]
+    }
+  }
+}

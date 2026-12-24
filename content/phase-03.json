@@ -1,0 +1,300 @@
+{
+  "id": "phase-03",
+  "number": 3,
+  "title": "Continuous Random Variables",
+  "subtitle": "PDFs, CDFs, change of variables, moment generating functions, and the Uniform, Exponential, Normal, Gamma, and Beta families.",
+  "prereqs": ["calc.single"],
+  "prereqNote": "Phase 3 needs single-variable calculus: derivatives, integrals, integration by parts, and comfort with $e^{-x}$ and the Gaussian integral $\\int e^{-x^2/2} dx = \\sqrt{2\\pi}$. Every integral in the derivations is evaluated in the text; the change-of-variables Jacobian appears in two dimensions only in Phase 4.",
+  "estMinutes": 160,
+  "summary": "Continuous variables replace mass with density: probability lives in intervals, single points carry none, and the CDF remains the one object that describes everything. This phase builds the calculus toolkit — densities, expectations, change of variables, moment generating functions — and the five families that cover most applied work. The transit case study shows the difference between a nominal average headway and the one you actually experience (5.6 minutes of waiting, not 5), and the correlation trap shows why ρ = 0 is a statement about lines, not about independence.",
+  "topics": [
+    {
+      "id": "p3-pdf-cdf",
+      "title": "Densities: probability in intervals",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "A continuous variable has uncountably many outcomes, so the PMF idea breaks: if each of infinitely many points had positive mass, the total would diverge. Instead, a **probability density function** (PDF) $f$ concentrates probability in intervals: $P(a \\leq X \\leq b) = \\int_a^b f(x)\\, dx$. The density itself is not a probability — $f(x)$ can exceed 1 — only $f(x)\\,dx$ (probability of a sliver) is. Densities integrate to 1, and the **CDF** $F(x) = P(X \\leq x) = \\int_{-\\infty}^x f(t)\\,dt$ inverts back via $f = F'$ at continuity points."
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "The point-mass zero and what survives it",
+          "md": "For a continuous $X$: $P(X = a) = 0$ for every single point $a$, yet $X = a$ is possible (not impossible). Consequences worth internalizing:\n1. $P(a \\leq X \\leq b) = P(a < X < b)$ — endpoint conventions are cosmetic.\n2. $F$ is continuous, so $P(X > x) = 1 - F(x)$ with no jumps to mind.\n3. Conditioning on statements like $\\{X = 5\\}$ needs the machinery of Phase 4 — dividing by $P(X = 5) = 0$ is a trap, not a typo.\nMixture models blur the dichotomy: a variable can have a density **and** atoms (e.g. zero wait with probability 0.2 when the bus is already there, density otherwise) — real transit data forces exactly this."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Reading a density correctly",
+          "md": "A uniform headway model on $[4, 16]$ minutes has $f(h) = 1/12$ on that interval — flat, total area 1. The probability the headway lands in $[8, 12]$ is $\\int_8^{12} (1/12)\\,dh = 1/3$ regardless of any asymmetry intuition, and $P(H = 10) = 0$ while \"the headway is about 10 minutes\" remains a perfectly good everyday statement. The density answers range questions; only the distribution answers point questions — by assigning them zero."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Densities are only almost unique",
+          "md": "A distribution with CDF $F$ has a density iff $F$ is absolutely continuous, i.e. $F(x) = \\int_{-\\infty}^x f\\, dm$ for Lebesgue measure $m$ — and then $f$ is unique only **Lebesgue-a.e.**: changing $f$ on a measure-zero set changes nothing. The Cantor distribution is the standard warning shot: a continuous CDF whose derivative vanishes a.e., so it has **no** density at all (it is singular). Everything in this portal's applied track lives in the absolutely-continuous or discrete world; the singular case exists so you know the trichotomy (discrete / absolutely continuous / singular) is real."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "For the Uniform(4,16) headway, what is P(H > 13)?",
+          "answer": "0.25",
+          "hint": "Length 3 of interval 12: 3/12."
+        }
+      ]
+    },
+    {
+      "id": "p3-expectation-continuous",
+      "title": "Expectation and variance by integral",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Summation becomes integration and everything from Phase 2 carries over: $E[X] = \\int x f(x)\\,dx$, $E[g(X)] = \\int g(x) f(x)\\,dx$ (LOTUS), and $\\mathrm{Var}(X) = E[X^2] - E[X]^2$. The one genuinely new skill is computing these by integration — and the one genuinely new caution is that integrals can fail to converge, where sums rarely fooled you. An expectation exists only when $\\int |x| f(x)\\,dx < \\infty$; heavy right tails are the usual culprit."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "The exponential mean, by integration by parts",
+          "md": "For $X \\sim \\text{Exp}(\\lambda)$, $f(x) = \\lambda e^{-\\lambda x}$ on $[0, \\infty)$:\n$$E[X] = \\int_0^\\infty x\\, \\lambda e^{-\\lambda x}\\, dx = \\Big[-x e^{-\\lambda x}\\Big]_0^\\infty + \\int_0^\\infty e^{-\\lambda x}\\, dx = 0 + \\frac{1}{\\lambda}$$\nThe boundary term dies because $x e^{-\\lambda x} \\to 0$. Repeating with $x^2$ gives $E[X^2] = 2/\\lambda^2$, hence $\\mathrm{Var}(X) = 2/\\lambda^2 - 1/\\lambda^2 = 1/\\lambda^2$. For waiting times at rate $\\lambda = 6$/hour this reads: mean 10 minutes, SD 10 minutes — a coefficient of variation of 1 that marks the exponential as the boundary between \"regular\" (uniform-like) and \"bursty\" (heavy-tailed) schedules."
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "Moments you will reuse constantly",
+          "md": "$$\\text{Uniform}(a,b):\\; E = \\tfrac{a+b}{2},\\; \\mathrm{Var} = \\tfrac{(b-a)^2}{12}$$\n$$\\text{Exp}(\\lambda):\\; E = \\tfrac{1}{\\lambda},\\; \\mathrm{Var} = \\tfrac{1}{\\lambda^2}$$\n$$\\text{Normal}(\\mu, \\sigma^2):\\; E = \\mu,\\; \\mathrm{Var} = \\sigma^2 \\qquad \\text{Gamma}(k, \\lambda):\\; E = \\tfrac{k}{\\lambda},\\; \\mathrm{Var} = \\tfrac{k}{\\lambda^2}$$\n$$\\text{Beta}(\\alpha, \\beta):\\; E = \\tfrac{\\alpha}{\\alpha + \\beta},\\; \\mathrm{Var} = \\tfrac{\\alpha\\beta}{(\\alpha+\\beta)^2 (\\alpha+\\beta+1)}$$"
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "For Uniform(4,16) minutes, compute Var(H).",
+          "answer": "12",
+          "hint": "(16−4)²/12 = 144/12."
+        }
+      ]
+    },
+    {
+      "id": "p3-change-variables-mgf",
+      "title": "Change of variables and MGFs",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Two machines transform known distributions into new ones. **Change of variables**: if $Y = g(X)$ with $g$ monotone and differentiable, densities transform by stretching — mass is conserved, so $f_Y(y) = f_X(h(y))\\, |h'(y)|$ where $h = g^{-1}$. The Jacobian factor $|h'|$ is where intuition fails silently: a linear rescaling stretches density inversely to the stretch of values. **Moment generating functions**: $M_X(t) = E[e^{tX}]$ packs all moments into one object — differentiate at $t = 0$ to get moments, and (when it exists near 0) it pins down the whole distribution, which makes proving $X + Y$ Normal or Gamma a one-line exercise instead of a convolution integral."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "CDF method vs Jacobian method",
+          "md": "Both routes compute the law of $Y = g(X)$; the CDF method is safer, the Jacobian faster. **CDF method**: $F_Y(y) = P(g(X) \\leq y)$, solve for $X$'s range, differentiate. Example — $X \\sim \\text{Exp}(\\lambda)$, $Y = 2X$: $F_Y(y) = P(X \\leq y/2) = 1 - e^{-\\lambda y / 2}$, so $Y \\sim \\text{Exp}(\\lambda/2)$: doubling the measurement halves the rate (doubles the mean) — sanity intact. **Jacobian method** for monotone $g$: with $h = g^{-1}$, $f_Y(y) = f_X(h(y)) |h'(y)|$. For $Y = cX$: $f_Y(y) = f_X(y/c)/|c|$ — same conclusion, one line. Non-monotone $g$ (like $Y = X^2$) forces the CDF method with a **sum** over branches: $f_Y(y) = \\frac{1}{2\\sqrt{y}}\\big(f_X(\\sqrt{y}) + f_X(-\\sqrt{y})\\big)$ for $y > 0$."
+        },
+        {
+          "kind": "definition",
+          "rigor": "calculus",
+          "title": "MGF: definition and the uniqueness caveat",
+          "md": "$$M_X(t) = E[e^{tX}] = \\int e^{tx} f(x)\\, dx$$\nIf $M_X(t) < \\infty$ for all $t$ in an open interval around 0, then $M_X$ determines the distribution of $X$ uniquely, and $M_X^{(n)}(0) = E[X^n]$. The near-0 condition is load-bearing: the lognormal distribution has **no** MGF at any $t > 0$ (its right tail beats every exponential) yet has all moments finite — moments alone do not identify a distribution. That is precisely why Phase 5's CLT-tail trap uses a lognormal population: the trap needs a distribution whose moments behave but whose tail does not. Where MGFs fail, characteristic functions $E[e^{itX}]$ (Phase 5, measure note) always exist."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "MGF of the exponential, and why sums go Gamma",
+          "md": "$M(t) = \\int_0^\\infty e^{tx} \\lambda e^{-\\lambda x} dx = \\frac{\\lambda}{\\lambda - t}$ for $t < \\lambda$. For independent $X_1, \\ldots, X_k \\sim \\text{Exp}(\\lambda)$, independence factorizes the MGF of the sum: $M_{S}(t) = \\prod_i M_{X_i}(t) = \\left(\\frac{\\lambda}{\\lambda - t}\\right)^k$ — recognized as the Gamma$(k, \\lambda)$ MGF. One line proves \"the sum of $k$ iid exponentials is Erlang/Gamma\" that the convolution route needs an induction to reach. Phase 4's port lead-time study leans on exactly this."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "calculus",
+          "question": "X ~ Exp(2/day). Y = 3X (a rescaled unit). What is the distribution of Y and its mean?",
+          "answer": "Exp(2/3 per day), mean 1.5 days",
+          "hint": "Scaling by c divides the rate by c."
+        }
+      ]
+    },
+    {
+      "id": "p3-uniform-exponential",
+      "title": "Uniform and Exponential: transit time modelling",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "The **Uniform$(a,b)$** is the maximum-uncertainty model on a bounded range — flat density, everything in the interval equally likely per unit length. The **Exp$(\\lambda)$** is the continuous waiting-time par excellence: constant hazard $\\lambda$ (the chance of the event in the next $dx$ does not age), which is exactly memorylessness. Between them they bracket transit waiting: scheduled-but-jittery headways look uniform-ish; fully random arrivals (Poisson processes, Phase 6) look exponential. The two give different average waits for the same average headway — the size-bias effect below is the inspection paradox."
+        },
+        {
+          "kind": "story",
+          "rigor": "applied",
+          "storyId": "story-p3-transit-headway"
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p3-transit-wait"
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Residual life: why your wait exceeds half the headway",
+          "md": "You arrive at a random instant inside some headway $H$. Two things conspire: (i) you are more likely to land in a **long** headway (it occupies more instants) — the conditional law of $H$ given you are inside it is the **size-biased** density $f^*(h) = h f(h)/E[H]$; (ii) within it, your position is uniform, so $E[\\text{wait} \\mid H = h] = h/2$. Together:\n$$E[\\text{wait}] = E\\left[\\frac{H^{*}}{2}\\right] = \\frac{E[H^2]}{2\\, E[H]}$$\nFor $H \\sim \\text{Uniform}(4, 16)$: $E[H] = 10$, $E[H^2] = 112$, so $E[H^*] = 11.2$ min (the headway you experience is 12% longer than nominal — the inspection paradox) and $E[\\text{wait}] = 5.6$ min, **not** 5. For Poisson (exponential) headways, memorylessness collapses the same formula to $E[\\text{wait}] = E[H]$: waiting is exponential with the full mean rate. The variance of the headway is the swing variable — deterministic headways give $E[H]/2$; high-variance headways push toward $E[H]$; and the derivation needs only $E[H^2] < \\infty$ (a regularity condition, stated in measure mode)."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "Poisson arrivals at 6/hour. What is P(wait > 15 min | wait > 10 min)?",
+          "answer": "0.61",
+          "hint": "Memorylessness: exp(−6 × 5/60) = e^(−0.5) = 0.6065."
+        }
+      ]
+    },
+    {
+      "id": "p3-normal",
+      "title": "The Normal family",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "The **Normal$(\\mu, \\sigma^2)$** density $f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-(x-\\mu)^2/(2\\sigma^2)}$ is symmetric, bell-shaped, and determined by two numbers: center $\\mu$, scale $\\sigma$. Its empirical face is the 68–95–99.7 rule: about 68% of mass within $\\pm\\sigma$, 95% within $\\pm 2\\sigma$, 99.7% within $\\pm 3\\sigma$. The **standardization** $Z = (X - \\mu)/\\sigma \\sim N(0,1)$ reduces every normal question to table lookups of the standard CDF $\\Phi$, and every symmetric two-sided tail to $2(1 - \\Phi(|z|))$."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Standardization and the MGF, by completing the square",
+          "md": "If $X \\sim N(\\mu, \\sigma^2)$ then $Z = (X-\\mu)/\\sigma$ has density $\\phi(z) = \\frac{1}{\\sqrt{2\\pi}} e^{-z^2/2}$: substituting $x = \\mu + \\sigma z$ absorbs $\\mu$ into the shift and $\\sigma^2$ into the exponent, and the Jacobian $\\sigma$ normalizes the constant. For the MGF:\n$$M_X(t) = E[e^{tX}] = \\int \\frac{1}{\\sigma\\sqrt{2\\pi}} \\exp\\{tx - \\tfrac{(x-\\mu)^2}{2\\sigma^2}\\} dx$$\nComplete the square: $tx - \\frac{(x-\\mu)^2}{2\\sigma^2} = -\\frac{(x - \\mu - \\sigma^2 t)^2}{2\\sigma^2} + \\mu t + \\tfrac{\\sigma^2 t^2}{2}$. The integral of the first piece is $\\sigma\\sqrt{2\\pi}$ (the shifted Gaussian integrates to the same constant), leaving $M_X(t) = e^{\\mu t + \\sigma^2 t^2 / 2}$. From the exponents: $E[X] = M'(0) = \\mu$ and $\\mathrm{Var}(X) = M''(0) - (M'(0))^2 = \\sigma^2$. Additivity is then one line: sums of independent normals are normal with $\\mu$ and $\\sigma^2$ adding — the seed of the CLT in Phase 5."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Z-scores for a lead-time buffer",
+          "md": "Model a logistics stage as Normal with mean 4.5 days, SD 0.8 days (illustrative modeling parameter). A 5.5-day deadline sits at $z = (5.5 - 4.5)/0.8 = 1.25$, so the overrun probability is $1 - \\Phi(1.25) = 0.1056$: about 10.6%. To push the risk under 5% you need $z \\geq 1.645$, i.e. a deadline of $4.5 + 1.645 \\times 0.8 = 6.22$ days. The 68–95–99.7 rule already told you roughly this (z = 1.25 sits between 1σ and 2σ); the exact $\\Phi$ pricing is what buffer decisions need. Normality of a **sum** will be earned in Phase 5; assuming it for a single skewed stage is an approximation with a name and a trap (Phase 5)."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "X ~ N(4.5, 0.8²). P(X > 5.5) = 1 − Φ(1.25). To two decimals, what is this?",
+          "answer": "0.11",
+          "hint": "1 − Φ(1.25) = 0.1056."
+        }
+      ]
+    },
+    {
+      "id": "p3-gamma-beta",
+      "title": "Gamma and Beta: the sums and orders of nature",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "The **Gamma$(k, \\lambda)$** family (rate $\\lambda$, shape $k$) generalizes the exponential: density $f(s) = \\frac{\\lambda^k}{\\Gamma(k)} s^{k-1} e^{-\\lambda s}$, mean $k/\\lambda$, variance $k/\\lambda^2$. It is the natural law of **waiting times for the $k$-th event** (an Erlang when $k$ is a positive integer — the sum of $k$ iid Exp($\\lambda$), proved by MGF in the example above) and the flexible right-skewed model for stage durations. The **Beta$(\\alpha, \\beta)$** lives on $[0,1]$ — densities shaped from U to J to bell — and owns two identities worth memorizing: it is the law of proportions-of-total when independent Gamma rates compete, and the law of **order statistics** of uniforms."
+        },
+        {
+          "kind": "formula",
+          "rigor": "calculus",
+          "title": "The two Beta identities",
+          "md": "**Order statistics**: for $n$ iid Uniform$(0,1)$ values, the $k$-th smallest is\n$$X_{(k)} \\sim \\text{Beta}(k,\\; n + 1 - k)$$\n**Gamma–Beta conjugacy**: if $Y_1, Y_2$ are independent Gamma$(\\alpha_1, 1)$, Gamma$(\\alpha_2, 1)$, then\n$$\\frac{Y_1}{Y_1 + Y_2} \\sim \\text{Beta}(\\alpha_1, \\alpha_2)$$\nThe order-statistic identity is a Jacobian exercise on the transformation (slice through $x_{(k)}$ with $k-1$ values below and $n-k$ above, multinomial counting); the ratio identity falls out of the Gamma density's $x^{\\alpha-1}e^{-x}$ structure. Together they explain why the Beta appears in every Bayesian proportion model (Phase 6's updating lab) and every completion-time study with a bounded outcome."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "The median of five, priced exactly",
+          "md": "Five independent completion times are placed uniformly on a normalized $[0,1]$ scale; the **median** (3rd smallest) is Beta$(3, 3)$: symmetric, mean 0.5, variance $3 \\cdot 3 / (6^2 \\cdot 7) = 0.0357$, SD 0.189. So $P(\\text{median} > 0.7)$ is the small upper tail of a symmetric, bell-shaped-on-$[0,1]$ law — computable from the CDF $I_{0.7}(3,3)$, and, since Beta(3,3) is the push-forward of order statistics, equal to the probability that at most 2 of 5 uniforms exceed 0.7 — a Binomial(5, 0.3) tail! That is the order-statistic identity doing real pricing work without any new integration."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "Sum of 3 iid Exp(2/day) stages — what are the distribution, mean, and SD?",
+          "answer": "Gamma(3, 2), mean 1.5 days, SD ≈ 0.87",
+          "hint": "E = k/λ = 1.5; SD = √k/λ = 1.732/2."
+        }
+      ]
+    },
+    {
+      "id": "p3-correlation-pitfall",
+      "title": "Correlation is about lines",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Covariance and its normalized cousin, the correlation coefficient $\\rho$, measure **linear co-movement**: $\\mathrm{Cov}(X, Y) = E[XY] - E[X]E[Y]$ and $\\rho = \\mathrm{Cov}/(\\sigma_X \\sigma_Y)$. Their guarantee is one-directional: strong dependence forces nonzero covariance only when that dependence is linear. U-shaped, circular, or curved dependence can hide from $\\rho$ entirely — and that blind spot is a production-grade trap: \"we tested correlation, found none, declared independence\" fails the moment the dependence is non-linear, which is exactly when the linear test is cheapest to run and most tempting to trust."
+        },
+        {
+          "kind": "trap",
+          "rigor": "applied",
+          "trapId": "trap-p3-zero-correlation"
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Why ρ = 0 exactly for Y = X²",
+          "md": "Let $X \\sim N(0,1)$ and $Y = X^2$. Then $E[XY] = E[X \\cdot X^2] = E[X^3] = 0$ because the standard normal's odd moments all vanish (symmetric density, odd integrand). Hence $\\mathrm{Cov}(X, Y) = 0 - 0 \\cdot 1 = 0$ and $\\rho = 0$ **exactly** — not approximately, and not by luck. Yet $Y$ is a deterministic function of $X$: perfect dependence, zero correlation. The general principle: $\rho$ captures the projection of the dependence onto straight lines; every even-function dependence ($Y = X^2$, $|X|$, $X^4$, ...) is invisible to it whenever $E[X] = 0$. The lab demonstrates both this pair and the uniform-on-disk pair (uncorrelated by symmetry, dependent by geometry — $P(X > 0.5, Y > 0.5) = 0.0250$ against the independence benchmark 0.0389)."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "X, Y uniform on the unit disk: P(X > 0.5, Y > 0.5) vs the independence product P(X>0.5)². Which is larger, and what does that tell you?",
+          "answer": "The independence product is larger (0.0389 vs 0.0250): the geometry forbids the far corner, so the events are negatively dependent despite ρ = 0.",
+          "hint": "The disk has no corners: points with both coordinates large are geometrically scarce."
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-p3-transit-headway",
+      "title": "The 10-minute headway that costs you 5.6 minutes",
+      "theme": "transit.headway",
+      "setting": "A shuttle corridor runs on a nominally even headway, but the actual gaps between vehicles vary; you arrive at the stop at a random instant.",
+      "narrative": "Model the gaps between consecutive vehicles as Uniform(4, 16) minutes — jitter around a nominal 10-minute headway. Nominal reasoning says: on average you wait half a headway, 5 minutes. The correct computation says 5.6 minutes, and the headway you personally experience averages 11.2 minutes, not 10. Two effects, both unbiased in the scheduler's ledger but biased in yours: long gaps occupy more of the timeline, so a random arrival is more likely to be born inside one (size bias), and your position within whatever gap you land in is uniform (half its length). If arrivals were fully random instead (Poisson process), waits would be Exponential with mean exactly 10 minutes and memoryless — past waiting predicts nothing. The variance of the headway, not its mean, is the passenger-experience variable. Every figure here is an illustrative modeling parameter for a shuttle corridor; no actual service, operator, or timetable is described.",
+      "parameters": [
+        { "name": "headway distribution", "value": "Uniform(4, 16) min", "unit": "minutes", "note": "jitter model around a nominal 10-min headway", "marking": "illustrative modeling parameter" },
+        { "name": "mean experienced headway", "value": 11.2, "unit": "minutes", "note": "E[H²]/E[H] — the inspection paradox", "marking": "illustrative modeling parameter" },
+        { "name": "mean wait", "value": 5.6, "unit": "minutes", "note": "E[H²]/(2E[H])", "marking": "illustrative modeling parameter" }
+      ],
+      "linkedTopics": ["p3-uniform-exponential"],
+      "linkedLabs": ["lab-p3-transit-wait"],
+      "linkedProblems": ["q-p3-02", "q-p3-07"],
+      "tone": "understated"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-p3-zero-correlation",
+      "name": "Zero correlation equals independence (false)",
+      "scenario": "A study reports that two measures have correlation ρ = 0.015 (\"statistically indistinguishable from zero\") and concludes the measures are independent. But the two quantities are related by a symmetric curve — the second is roughly the square of the first. Pearson's ρ only detects linear dependence; symmetric non-linear dependence (U-shaped, circular) passes through ρ = 0 with perfect regularity. Decisions downstream of \"independent\" — risk aggregation, variance budgeting, model feature selection — then inherit an error that the correlation dashboard cannot see.",
+      "parameters": [
+        { "name": "ρ(X, X²)", "value": 0, "unit": "exact analytic value", "note": "odd moments of a symmetric density vanish", "marking": "illustrative modeling parameter" },
+        { "name": "E[X² | X > 1]", "value": 2.5251, "unit": "vs E[X²] = 1", "marking": "illustrative modeling parameter" }
+      ],
+      "labId": "lab-p3-zero-correlation",
+      "derivation": "Two counterexamples, one analytic and one geometric. (i) $X \\sim N(0,1)$, $Y = X^2$: $\\mathrm{Cov}(X,Y) = E[X^3] - E[X]E[X^2] = 0$ — the standard normal's third moment vanishes by symmetry — so $\\rho = 0$ exactly, while $Y$ is a deterministic function of $X$. Conditional means expose the dependence: $E[Y \\mid X > 1] = (\\phi(1) + P(X>1))/P(X>1) = 2.5251$, nearly 2.5× the unconditional $E[Y] = 1$; the simulation (200,000 draws, seed 20260301) gives ρ̂ = −0.001648 and $E[Y \\mid X>1] \\approx 2.5148$. (ii) $(X, Y)$ uniform on the unit disk: uncorrelated by symmetry, dependent by geometry — $P(X>0.5, Y>0.5) = \\tfrac{1}{\\pi}\\int\\int$ over the far sliver $= 0.0250$ versus the product of marginals $0.0389$; the ratio 0.64 is the disk's missing corner. Corrective practice: test independence with the tools that can see curvature — conditional means/variances across a grid, distance correlation, or just a scatter plot — before granting independence.",
+      "selfcheck": {
+        "question": "Give one concrete question whose answer differs between \"ρ = 0\" and \"independent\", for the Y = X² pair.",
+        "answer": "E[Y | X > 1]: independence would force it to equal E[Y] = 1; the truth is ≈ 2.53 (or: P(Y > 4) is 0 under independence-benchmarking of X>2, but actually it is guaranteed by X > 2).",
+        "hint": "Any conditional statement about Y given X works — conditioning changes Y's law even though ρ = 0."
+      },
+      "links": ["p3-correlation-pitfall"]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-p3-zero-correlation",
+      "title": "ρ = 0 with maximal dependence: two counterexamples",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260301); fixed",
+      "sampleSize": 200000,
+      "estimator": "sample Pearson ρ; conditional means E[Y | X > 1]; joint-vs-product probabilities on the disk",
+      "observe": "Both examples show |ρ̂| ≈ 0 (within ±0.007 Monte-Carlo noise) while conditional means and joint probabilities expose strong dependence. Increasing N only tightens ρ̂ around 0 — the point is not noise, it is what ρ cannot see.",
+      "codePath": "labs/lab-p3-zero-correlation.py",
+      "expectedOutput": "(a) Y = X^2, X ~ N(0,1):\n    sample ρ(X, Y) = -0.001648   (analytic 0 exactly)\n    E[Y] = 1.0030   E[Y | X>1] = 2.5148  (analytic 2.5251)\n    Y is a deterministic function of X — maximally dependent, zero correlation.\n(b) uniform on the unit disk:\n    sample ρ = -0.000551   (analytic 0 by symmetry)\n    P(X>0.5, Y>0.5) = 0.02496  vs  P(X>0.5)·P(Y>0.5) = 0.03887\n    → dependent (ratio 0.64), still ρ = 0.",
+      "trap": true
+    },
+    {
+      "id": "lab-p3-transit-wait",
+      "title": "Headways, size bias, and the 5.6-minute wait",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260303); fixed; size-biased headways via inverse CDF h* = √(a² + (b²−a²)u)",
+      "sampleSize": 200000,
+      "estimator": "E[experienced headway] and E[wait] by simulation of random arrival instants vs the exact formulas E[H²]/E[H] and E[H²]/(2E[H])",
+      "observe": "Simulation confirms 11.20 min experienced headway and 5.59 min mean wait against exact 11.2 and 5.6. The exponential-headway contrast shows memoryless waits averaging the full 10 minutes — the headway variance, not its mean, drives the passenger experience.",
+      "codePath": "labs/lab-p3-transit-wait.py",
+      "expectedOutput": "headways ~ Uniform(4, 16) min (illustrative modeling parameter)\nnominal mean headway            = 10.0 min (variance 12 min²)\nE[headway containing you]       = E[H²]/E[H] = 11.20 min  (inspection paradox: +1.2 min)\nestimated E[headway containing you] = 11.2003 min\nE[wait] = E[H²]/(2·E[H])        = 5.60 min  — NOT 5.0 min\nestimated E[wait]               = 5.5890 min\nif arrivals were Poisson (Exp headways, mean 10 min): E[wait] = 10.00 min,\n  and P(wait > 15) = 0.2231 while P(wait > 15 | wait > 10) = 0.6065 (memoryless)."
+    }
+  ],
+  "bankRef": "bank/phase-03.problems.json"
+}

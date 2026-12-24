@@ -1,0 +1,242 @@
+{
+  "id": "phase-04",
+  "number": 4,
+  "title": "Multivariate Distributions",
+  "subtitle": "Joint, marginal, and conditional distributions, covariance, correlation, the bivariate Normal, and convolutions.",
+  "prereqs": ["calc.multi"],
+  "prereqNote": "Phase 4 needs multivariable calculus: double integrals, iterated integration, and one two-variable Jacobian. Fubini/Tonelli conditions for swapping integrals are stated explicitly wherever they are used (measure mode), and the Applied track proceeds on the always-true cases.",
+  "estMinutes": 160,
+  "summary": "One variable describes a quantity; several describe a system — and systems have structure that individual distributions cannot express. This phase builds the joint/marginal/conditional trinity, covariance and correlation, the bivariate Normal (where ρ = 0 finally does imply independence — and only there), and convolutions: the mathematics of adding independent durations, which is exactly what a port-to-door lead time is. The trap lab confronts conditioning on a zero-probability event — the question that looks innocent and divides by zero.",
+  "topics": [
+    {
+      "id": "p4-joint-marginal-conditional",
+      "title": "Joint, marginal, conditional",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "A **joint distribution** $f_{X,Y}(x,y)$ assigns probability to cells of the $(x, y)$ plane: $P((X,Y) \\in A) = \\iint_A f_{X,Y}\\,dx\\,dy$. **Marginals** recover the single-variable laws by summing or integrating out the other coordinate — literally flattening the surface onto an axis. **Conditionals** slice: $f_{Y \\mid X}(y \\mid x)$ renormalizes the slice at $X = x$ into a proper distribution. The chain rule $f_{X,Y} = f_{Y \\mid X} f_X$ lets you build joints from conditionals — the constructive direction used in every hierarchical model."
+        },
+        {
+          "kind": "definition",
+          "rigor": "applied",
+          "title": "The four objects, discrete and continuous",
+          "md": "Discrete: $P(X=x, Y=y) = p_{X,Y}(x,y)$; marginals $p_X(x) = \\sum_y p_{X,Y}(x,y)$; conditional $p_{Y\\mid X}(y \\mid x) = p_{X,Y}(x,y) / p_X(x)$ for $p_X(x) > 0$.\nContinuous: marginals $f_X(x) = \\int f_{X,Y}(x,y)\\,dy$; conditional density\n$$f_{Y \\mid X}(y \\mid x) = \\frac{f_{X,Y}(x, y)}{f_X(x)} \\quad \\text{for } f_X(x) > 0$$\nIndependence is exactly $f_{X,Y}(x,y) = f_X(x) f_Y(y)$ — the joint factorizes, equivalently every conditional equals the marginal.\nNote the asymmetry in validity: the conditional formula needs $f_X(x) > 0$ at the slice, and the slice renormalization is the continuous version of \"the smaller world where $X = x$ is certain\"."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "A joint density worked end to end",
+          "md": "Let $f_{X,Y}(x,y) = 2$ on the triangle $0 < y < x < 1$ (area 1/2, so the density 2 normalizes). Marginal of $X$: $f_X(x) = \\int_0^x 2\\,dy = 2x$ on $(0,1)$ — not uniform, mass concentrates right. Marginal of $Y$: $f_Y(y) = \\int_y^1 2\\,dx = 2(1-y)$ — concentrated left. Conditional: $f_{X \\mid Y = y}(x) = 2 / (2(1-y)) = 1/(1-y)$ on $(y, 1)$ — **uniform** above $y$! A uniform-on-slice conditional from a non-uniform joint: the slice view is genuinely different information, and E[X | Y = y] = (1+y)/2 rises with $y$ exactly as the triangle's geometry suggests."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Fubini, Tonelli, and the fine print",
+          "md": "Everything above swaps the order of integration freely. The license: **Tonelli** permits swapping for non-negative integrands (no condition beyond measurability — the triangle example qualifies); **Fubini** permits swapping signed integrands when $\\iint |f|\\,dm < \\infty$ (absolute integrability). Without these, iterated integrals can differ (standard counterexample: $f(x,y) = \\frac{x^2-y^2}{(x^2+y^2)^2}$ on the unit square has iterated integrals $\\pm \\pi/8$). Every interchange in this portal operates under Tonelli (probabilities are non-negative) or Fubini (densities are integrable), which is why the applied track may swap without ceremony — but the conditions are named here so that \"interchange of expectation and limit\" in Phase 5 is recognized as the same question with a harder answer (dominated convergence)."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "calculus",
+          "question": "For the triangle density above, compute E[X | Y = 0.5].",
+          "answer": "0.75",
+          "hint": "(1 + y)/2 with y = 0.5; or integrate the uniform slice directly."
+        }
+      ]
+    },
+    {
+      "id": "p4-covariance-corr",
+      "title": "Covariance and correlation",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Covariance measures how two variables co-vary around their means: $\\mathrm{Cov}(X,Y) = E[(X-\\bar{X})(Y-\\bar{Y})]$. Positive covariance: above-mean tends to meet above-mean. Negative: opposites attract. Correlation $\\rho$ rescales to $[-1, 1]$ for comparability. The single most-used formula in applied probability is the variance of a sum with covariance terms — it is the reason diversification, buffer sizing, and portfolio arithmetic work."
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "The sum variance and its consequences",
+          "md": "$$\\mathrm{Var}(X + Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y) + 2\\,\\mathrm{Cov}(X, Y)$$\n$$\\mathrm{Var}(aX + bY) = a^2 \\mathrm{Var}(X) + b^2 \\mathrm{Var}(Y) + 2ab\\,\\mathrm{Cov}(X, Y)$$\nIndependence (or even just uncorrelatedness) kills the cross term — but **uncorrelated ≠ independent** (Phase 3's trap). Also useful: $\\mathrm{Cov}(X, X) = \\mathrm{Var}(X)$; covariance is bilinear; and for independent pairs $\\mathrm{Cov}(f(X), g(Y)) = 0$ when $f, g$ are measurable with finite second moments."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "A two-leg portfolio arithmetic",
+          "md": "Split a budget 50/50 between two stages with SDs 0.2 and 0.3 (normalized units) and covariance 0.01. The combined SD is $\\sqrt{0.25 \\times 0.04 + 0.25 \\times 0.09 + 2 \\times 0.25 \\times 0.01} = \\sqrt{0.0375} = 0.194$ — below the average leg SD (0.25) and below the simple sum (0.5): diversification is the covariance formula working for you. With perfect positive correlation ($\\rho = 1$, Cov $= 0.06$) the combined SD would be 0.25 — no benefit; with $\\rho = -1$ it would be $|0.5 \\times 0.2 - 0.5 \\times 0.3| = 0.05$ — nearly a hedge. The whole landscape of \"how much does combining help?\" is just that one square root."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "Legs with SDs 0.2 and 0.3, correlation ρ = 1: what is the SD of the 50/50 combination?",
+          "answer": "0.25",
+          "hint": "Cov = ρ·σX·σY = 0.06; then 0.25·0.04 + 0.25·0.09 + 2·0.25·0.06 = 0.0625."
+        }
+      ]
+    },
+    {
+      "id": "p4-bivariate-normal",
+      "title": "The bivariate Normal",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "The **bivariate Normal** is the joint law of two normals linked by correlation $\\rho$: elliptical contours, every marginal normal, every conditional normal. It is the workhorse of coupled-quantity modeling — two leg durations that share weather, two assets that share a market — and it carries a property that makes it famous and dangerous at once: **for bivariate normals, $\\rho = 0$ implies independence**. Phase 3's trap showed ρ = 0 does not imply independence in general; the bivariate normal is the exception that proves the rule, and quoting the exception as the rule is a classic error."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Conditional distributions of the bivariate Normal",
+          "md": "For $(X, Y)$ bivariate Normal with means $\\mu_X, \\mu_Y$, variances $\\sigma_X^2, \\sigma_Y^2$, correlation $\\rho$, the conditionals are normal with\n$$E[Y \\mid X = x] = \\mu_Y + \\rho \\frac{\\sigma_Y}{\\sigma_X} (x - \\mu_X) \\qquad \\mathrm{Var}(Y \\mid X = x) = \\sigma_Y^2 (1 - \\rho^2)$$\nThe derivation: write the joint density, factor out the marginal density $f_X(x)$, and complete the square in $y$ — the cross term $\\rho(x - \\mu_X)(y - \\mu_Y)/ (\\sigma_X \\sigma_Y)$ collapses into the conditional mean, and the remaining quadratic has coefficient $1/(2\\sigma_Y^2(1-\\rho^2))$. Two readings with teeth: (i) the conditional **mean** moves along a straight line with slope $\\rho \\sigma_Y / \\sigma_X$ — regression before regression; (ii) the conditional **variance** does not depend on $x$ at all — homoscedasticity is baked in, and $\\rho^2$ is exactly the fraction of $Y$'s variance explained by $X$. At $\\rho = \\pm 1$ the conditional variance hits 0: the pair collapses to a line (degenerate, density-free)."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Coupled lead times, priced",
+          "md": "Model customs-clearance time $X$ and inland-delivery time $Y$ (illustrative modeling parameters) as bivariate Normal with $\\mu_X = 2$, $\\sigma_X = 0.5$ days, $\\mu_Y = 1$, $\\sigma_Y = 0.5$ days, $\\rho = 0.6$ (shared congestion). Given customs took $x = 3$ days, the delivery prediction is $E[Y \\mid X = 3] = 1 + 0.6 \\times (3 - 2) = 1.6$ days with SD $0.5 \\sqrt{1 - 0.36} = 0.4$ days — uncertainty shrank from 0.5 to 0.4, i.e. $\\rho^2 = 36\\%$ of delivery variance was explained by customs time. Setting a door-to-door target $X + Y \\leq 4$ days needs the **sum's** law, which is the next topic's convolution machinery (for jointly normal pairs, the sum is Normal$(3, 0.80)$ — variance $0.5^2 + 0.5^2 + 2 \\times 0.6 \\times 0.5 \\times 0.5 = 0.80$, SD $0.894$ — so $P(\\text{over 4 days}) = 1 - \\Phi(1/0.894) = 0.1318$)."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Definition, degeneracy, and the ρ = 0 subtlety",
+          "md": "The clean definition: $(X, Y)$ is bivariate normal if every linear combination $aX + bY$ is (univariate) normal. This covers degenerate cases ($\\rho = \\pm 1$, where the pair lives on a line and has no joint density). The famous implication \"$\\rho = 0 \\Rightarrow$ independence\" requires the pair to be **jointly** normal — normal marginals alone are not sufficient (standard counterexample: a 50/50 mixture of $N(0,1)$ with $X = \\pm Y$ dependence structures can produce normal marginals, zero correlation, and strong dependence). The regular conditional distribution machinery of Topic 1 is what makes $f_{Y \\mid X=x}$ well-defined at **every** $x$ here, not just a.e. — bivariate normal densities are strictly positive, so the version can be chosen continuous in $x$."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "calculus",
+          "question": "For the coupled lead-time example, what fraction of Y's variance is explained by X, and what is Var(X+Y)?",
+          "answer": "36%; 0.80",
+          "hint": "ρ² = 0.36; variance of the sum = 0.25 + 0.25 + 2·0.6·0.25 = 0.80."
+        }
+      ]
+    },
+    {
+      "id": "p4-convolutions",
+      "title": "Convolutions: the algebra of adding durations",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "When a total is the **sum of independent parts** — order processing + freight + customs — the parts' distributions combine by convolution: the density of the sum at $s$ integrates over all ways to split $s$ between the parts. Convolving widens and smooths: sums of many small independent stages drift toward the bell (that is the CLT of Phase 5), but sums of a **few** stages keep the parents' skew, and the exact convolution is what tail decisions need. Two canonical facts: sums of independent Poissons are Poisson (discrete, Phase 2); sums of independent Normals are Normal; and everything else requires actual work."
+        },
+        {
+          "kind": "story",
+          "rigor": "applied",
+          "storyId": "story-p4-port-leadtime"
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Discrete and continuous convolution, with the exponential-sum formula",
+          "md": "**Discrete**: for independent integer-valued $X, Y$: $P(X + Y = s) = \\sum_k P(X = k) P(Y = s - k)$.\n**Continuous**: for independent $X, Y$ with densities: $f_{S}(s) = \\int_{-\\infty}^{\\infty} f_X(x) f_Y(s - x)\\, dx$.\n**Two exponentials with different rates**: let $X \\sim \\text{Exp}(\\lambda_1)$, $Y \\sim \\text{Exp}(\\lambda_2)$, $\\lambda_1 \\neq \\lambda_2$. Then for $s > 0$:\n$$f_S(s) = \\int_0^s \\lambda_1 e^{-\\lambda_1 x} \\lambda_2 e^{-\\lambda_2 (s - x)} dx = \\frac{\\lambda_1 \\lambda_2}{\\lambda_2 - \\lambda_1} \\left( e^{-\\lambda_1 s} - e^{-\\lambda_2 s} \\right)$$\n— the **hypoexponential** density: zero at $s = 0$ (the competing rates cancel), rising to a peak, heavier shoulder than either parent. The tail has the closed form $P(S > s) = \\frac{\\lambda_2 e^{-\\lambda_1 s} - \\lambda_1 e^{-\\lambda_2 s}}{\\lambda_2 - \\lambda_1}$; at $\\lambda_1 = 2, \\lambda_2 = 1$, $s = 3$: $P(S > 3) = 0.097095$ — the lab verifies this against simulation to four decimals. Equal rates give the Erlang: $\\text{Gamma}(2, \\lambda)$.\n**Mixed discrete + continuous**: customs in whole days $X \\sim \\text{U}\\{2,3,4\\}$ plus drayage $Y \\sim \\text{Exp}(1.5)$: $P(S \\leq 5) = \\frac{1}{3} \\sum_{k=2}^{4} (1 - e^{-1.5(5-k)}) = 0.905325$. Mixed laws need the sum over the discrete atoms — a convolution across the discrete-continuous boundary, common in port data where some legs are booked in whole days."
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p4-lead-time-convolution"
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "calculus",
+          "question": "Exp(2/day) + Exp(1/day): what is P(S > 3), to three decimals?",
+          "answer": "0.097",
+          "hint": "(1·e^{−6} − 2·e^{−3})/(1 − 2) = 2e^{−3} − e^{−6}."
+        }
+      ]
+    },
+    {
+      "id": "p4-conditioning-zero-prob",
+      "title": "Conditioning on zero-probability events",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "\"Given that the total lead time is exactly 8.0 days, what is the chance the sea leg exceeded 5?\" The event $\\{S = 8.0\\}$ has probability zero for continuous $S$ — and yet the question is meaningful, ports ask it daily, and the answer exists. The fix is to define the conditional as a **limit**: condition on $\\{|S - 8| < \\varepsilon\\}$, compute, then send $\\varepsilon \\to 0$. When that limit is well-behaved (and independent of how the neighborhoods shrink), you have found the regular conditional distribution. When the limit depends on the shrinking recipe, you have found the Borel–Kolmogorov paradox — and the recipe is part of the question."
+        },
+        {
+          "kind": "trap",
+          "rigor": "applied",
+          "trapId": "trap-p4-zero-probability"
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "The Borel–Kolmogorov paradox, with the sphere numbers",
+          "md": "Let a point be uniform on the unit sphere and condition on the event that it lies on a fixed great circle (a meridian) — an event of probability zero. **Recipe 1 (longitude wedges)**: restrict to a thin wedge of longitude around the meridian and let the width go to zero; latitude $\\phi$ then has conditional density $\\frac{1}{2}\\cos\\phi$ on $(-\\pi/2, \\pi/2)$ (wedge band area $\\propto \\cos\\phi\\, d\\phi$), giving $P(|\\phi| > \\pi/4) = 1 - \\sin(\\pi/4) = 0.292893$. **Recipe 2 (arc length)**: parametrize the same meridian by arc length, along which the uniform sphere's surface element is constant; latitude comes out **uniform** on $(-\\pi/2, \\pi/2)$, giving $P(|\\phi| > \\pi/4) = 1/2$. Same event, two legitimate limits, two different answers — conditional probabilities on null events are **not** intrinsic objects; they are properties of a chosen conditioning $\\sigma$-algebra / limiting procedure. In practice: state the conditioning recipe (\"within ±0.1 days of the deadline\"), and never publish \"given S = 8.0\" without one."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "X, Y iid U(0,1). Conditioning on the diagonal {|X − Y| ≤ ε} as ε → 0, what does E[XY] approach?",
+          "answer": "0.33",
+          "hint": "On the diagonal XY ≈ X² and X stays uniform: E[X²] = 1/3."
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-p4-port-leadtime",
+      "title": "Door-to-door: adding the legs of a lead time",
+      "theme": "port.logistics",
+      "setting": "A shipment moves through four independent stages — documentation, processing, sea freight, and inland delivery — and a sales team has promised a 10-day door-to-door lead time.",
+      "narrative": "Model each stage independently (all durations illustrative modeling parameters): documentation $\\text{Exp}(2/\\text{day})$ mean 0.5 d; processing $\\text{Gamma}(3, 2/\\text{day})$ mean 1.5 d; sea freight $\\text{Uniform}(3, 6)$ d mean 4.5 d; inland delivery $\\text{Gamma}(2, 4/\\text{day})$ mean 0.5 d. Expectation adds without ceremony: $E[S] = 7.0$ days — but the promise is about the **tail**, and tails do not add. The two-exponential sub-case has an exact convolution: $P(S_{12} > 3) = 0.0971$ even though each leg alone exceeds 3 days only rarely — the sum's tail is set by the correlation of shortfalls, not by any single leg. For the full four-stage sum there is no closed form; Monte Carlo (Phase 6's lab, seed 20260604) prices $P(S > 10) \\approx 0.15$ and P90 $\\approx 10.4$ days: a \"10-day promise\" fails one shipment in seven. The structural lesson: quoting $E[S]$ against a deadline ignores the convolution's widening — SLA arithmetic must be tail arithmetic.",
+      "parameters": [
+        { "name": "documentation", "value": "Exp(2/day)", "unit": "mean 0.5 d", "marking": "illustrative modeling parameter" },
+        { "name": "processing", "value": "Gamma(3, rate 2/day)", "unit": "mean 1.5 d", "marking": "illustrative modeling parameter" },
+        { "name": "sea freight", "value": "Uniform(3, 6)", "unit": "days", "marking": "illustrative modeling parameter" },
+        { "name": "inland delivery", "value": "Gamma(2, rate 4/day)", "unit": "mean 0.5 d", "marking": "illustrative modeling parameter" },
+        { "name": "P(door-to-door > 10 d)", "value": 0.15, "unit": "probability", "note": "Monte Carlo, seed 20260604", "marking": "illustrative modeling parameter" }
+      ],
+      "linkedTopics": ["p4-convolutions", "p4-bivariate-normal"],
+      "linkedLabs": ["lab-p4-lead-time-convolution", "lab-p6-monte-carlo-leadtime"],
+      "linkedProblems": ["q-p4-03", "q-p4-08"],
+      "tone": "understated"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-p4-zero-probability",
+      "name": "Conditioning on a zero-probability event",
+      "scenario": "An analyst writes P(processing > 2 days | total = 8.0 days) in a report. For continuous lead times, P(total = 8.0) = 0, so the elementary formula P(A ∩ B)/P(B) divides by zero — the number does not exist as written. The intuitive patch (\"use a tiny interval\") raises the real question: which interval, and does the answer depend on that choice? The trap has two layers: the naive formula is undefined, and the limit can be recipe-dependent (Borel–Kolmogorov).",
+      "parameters": [
+        { "name": "strip width ε", "value": "0.1 → 0.001", "unit": "units", "marking": "illustrative modeling parameter" },
+        { "name": "limit of E[XY | |X−Y| ≤ ε]", "value": 0.3333, "unit": "= 1/3", "marking": "illustrative modeling parameter" }
+      ],
+      "labId": "lab-p4-epsilon-conditioning",
+      "derivation": "Layer 1 — define by limits: for $X, Y$ iid $U(0,1)$, $E[XY \\mid |X - Y| \\leq \\varepsilon]$ is well-defined for every $\\varepsilon > 0$ (the strip has area $2\\varepsilon - \\varepsilon^2 > 0$) and the lab's three widths give 0.324961, 0.334152, 0.333563 — converging to $1/3$, exactly the heuristic value (on the diagonal $XY \\approx X^2$ with $X$ uniform, $E[X^2] = 1/3$). The limit exists and matches intuition because the strip shrinks transversally to the conditioning curve — a **regular** conditional distribution. Layer 2 — recipes matter: the sphere paradox conditions the same zero-probability event (a great circle) two ways — longitude wedges give $P(|\\text{latitude}| > 45^\\circ) = 0.292893$, arc-length parametrization gives $1/2$. Both limits are correct; the event alone underdetermines the answer. Corrective practice for reports: replace \"given $S = 8.0$\" with \"given $S \\in [7.9, 8.1]$\" (or a stated kernel), and treat recipe-dependence as a feature of null-conditioning, not a bug to hide.",
+      "selfcheck": {
+        "question": "Why is E[XY | |X − Y| ≤ ε] well-defined for ε > 0 while E[XY | X = Y] is not?",
+        "answer": "The strip has positive probability (area 2ε − ε²), so the ratio formula applies; the diagonal has probability 0 and the elementary formula divides by zero.",
+        "hint": "Check the denominator of the elementary conditional formula in each case."
+      },
+      "links": ["p4-conditioning-zero-prob"]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-p4-epsilon-conditioning",
+      "title": "Limits of conditioning: the strip that replaces X = Y",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260402), fresh per ε; fixed; N = 4,000,000 pairs per strip",
+      "sampleSize": "3 strips × 4,000,000 pairs",
+      "estimator": "E[XY | |X − Y| ≤ ε] as ε ↓ 0 vs the analytic limit 1/3; plus the analytic sphere-paradox numbers",
+      "observe": "The strip estimates march toward 0.3333 as ε shrinks, with strip probabilities matching the analytic area 2ε − ε². The sphere aside shows the same event yielding 0.5 vs 0.2929 under two parametrizations — recipe-dependence is the lesson.",
+      "codePath": "labs/lab-p4-epsilon-conditioning.py",
+      "expectedOutput": "ε = 0.1: P(|X−Y| ≤ ε) = 0.189814 (area 0.190000), E[XY | strip] = 0.324961\nε = 0.01: P(|X−Y| ≤ ε) = 0.019856 (area 0.019900), E[XY | strip] = 0.334152\nε = 0.001: P(|X−Y| ≤ ε) = 0.001994 (area 0.001999), E[XY | strip] = 0.333563\nlimit → 1/3 = 0.333333: given X ≈ Y, XY ≈ X² with X ~ U(0,1), and E[X²] = 1/3.\nsphere great-circle conditioning, P(|latitude| > 45°):\n  arc-length parametrization  = 0.5000\n  longitude-wedge limit       = 1 − sin(π/4) = 0.292893",
+      "trap": true
+    },
+    {
+      "id": "lab-p4-lead-time-convolution",
+      "title": "Two exponential legs: exact convolution vs simulation",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260401); fixed",
+      "sampleSize": 200000,
+      "estimator": "P(S > 3) by Monte Carlo vs the closed-form hypoexponential tail; E[S] vs additivity",
+      "observe": "Simulation lands within Monte-Carlo noise of the exact tail (0.09753 vs 0.097095). Note the density of S starts at 0 — the convolution smooths two peaks into a hill — and that E[S] = 1.5 needs no independence at all, while the tail probability does.",
+      "codePath": "labs/lab-p4-lead-time-convolution.py",
+      "expectedOutput": "two independent legs: docs Exp(2/d) + shipping Exp(1/d)\nE[S] = 1.5000 days  (additivity of expectation, no independence needed)\nP(S > 3) exact (convolution) = 0.097095\nP(S > 3) simulated           = 0.09753\ndensity of S at s=0+ is 0 (f_S(0+) = 0) even though both legs start at their max rate —\nthat is the convolution smoothing two exponentials into a hypoexponential.\npractical read: a 3-day deadline fails ~9.7% of shipments even though each leg alone is fast."
+    }
+  ],
+  "bankRef": "bank/phase-04.problems.json"
+}

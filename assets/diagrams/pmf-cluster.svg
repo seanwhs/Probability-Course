@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" class="themed">
+<style>
+:root { --ink:#21242a; --soft:#4c5361; --accent:#0b6b63; --accent2:#b45309; --line:#ddd6cc; --panel:#ffffff; }
+@media (prefers-color-scheme: dark) { :root { --ink:#e9e7e2; --soft:#b8bdc7; --accent:#43b8ac; --accent2:#f0b352; --line:#2c333d; --panel:#1b2027; } }
+</style>
+
+<rect width="960" height="420" fill="var(--panel)" stroke="var(--line)" rx="10"/>
+<text x="30" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="bold" fill="var(--ink)">The six discrete families (PMFs)</text>
+<rect x="30" y="60" width="300" height="150" fill="none" stroke="var(--line)" rx="8"/>
+<rect x="71.7" y="83.2" width="96.3" height="98.8" fill="var(--accent)" opacity="0.85"/>
+<rect x="180.0" y="128.8" width="96.3" height="53.2" fill="var(--accent)" opacity="0.85"/>
+<line x1="45" y1="182" x2="315" y2="182" stroke="var(--line)"/>
+<text x="50" y="82" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="var(--ink)">Bernoulli(0.35)</text>
+<text x="50" y="200" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="var(--soft)">E = 0.35</text>
+<rect x="345" y="60" width="300" height="150" fill="none" stroke="var(--line)" rx="8"/>
+<rect x="369.6" y="166.7" width="17.5" height="15.3" fill="var(--accent)" opacity="0.85"/>
+<rect x="392.4" y="116.3" width="17.5" height="65.7" fill="var(--accent)" opacity="0.85"/>
+<rect x="415.2" y="55.3" width="17.5" height="126.7" fill="var(--accent)" opacity="0.85"/>
+<rect x="438.0" y="37.2" width="17.5" height="144.8" fill="var(--accent)" opacity="0.85"/>
+<rect x="460.8" y="73.4" width="17.5" height="108.6" fill="var(--accent)" opacity="0.85"/>
+<rect x="483.6" y="126.1" width="17.5" height="55.9" fill="var(--accent)" opacity="0.85"/>
+<rect x="506.4" y="162.0" width="17.5" height="20.0" fill="var(--accent)" opacity="0.85"/>
+<rect x="529.2" y="177.1" width="17.5" height="4.9" fill="var(--accent)" opacity="0.85"/>
+<rect x="552.0" y="181.2" width="17.5" height="0.8" fill="var(--accent)" opacity="0.85"/>
+<rect x="574.8" y="181.9" width="17.5" height="0.1" fill="var(--accent)" opacity="0.85"/>
+<rect x="597.6" y="182.0" width="17.5" height="0.0" fill="var(--accent)" opacity="0.85"/>
+<line x1="360" y1="182" x2="630" y2="182" stroke="var(--line)"/>
+<text x="365" y="82" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="var(--ink)">Binomial(10, 0.3)</text>
+<text x="365" y="200" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="var(--soft)">E = 3.00</text>
+<rect x="660" y="60" width="300" height="150" fill="none" stroke="var(--line)" rx="8"/>
+<rect x="684.2" y="55.3" width="16.0" height="126.7" fill="var(--accent)" opacity="0.85"/>
+<rect x="705.2" y="87.0" width="16.0" height="95.0" fill="var(--accent)" opacity="0.85"/>
+<rect x="726.1" y="110.8" width="16.0" height="71.2" fill="var(--accent)" opacity="0.85"/>
+<rect x="747.1" y="128.6" width="16.0" height="53.4" fill="var(--accent)" opacity="0.85"/>
+<rect x="768.1" y="141.9" width="16.0" height="40.1" fill="var(--accent)" opacity="0.85"/>
+<rect x="789.0" y="151.9" width="16.0" height="30.1" fill="var(--accent)" opacity="0.85"/>
+<rect x="810.0" y="159.5" width="16.0" height="22.5" fill="var(--accent)" opacity="0.85"/>
+<rect x="831.0" y="165.1" width="16.0" height="16.9" fill="var(--accent)" opacity="0.85"/>
+<rect x="851.9" y="169.3" width="16.0" height="12.7" fill="var(--accent)" opacity="0.85"/>
+<rect x="872.9" y="172.5" width="16.0" height="9.5" fill="var(--accent)" opacity="0.85"/>
+<rect x="893.9" y="174.9" width="16.0" height="7.1" fill="var(--accent)" opacity="0.85"/>
+<rect x="914.8" y="176.7" width="16.0" height="5.3" fill="var(--accent)" opacity="0.85"/>
+<line x1="675" y1="182" x2="945" y2="182" stroke="var(--line)"/>
+<text x="680" y="82" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="var(--ink)">Geometric(0.25)</text>
+<text x="680" y="200" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="var(--soft)">E = 3.49</text>
+<rect x="30" y="265" width="300" height="150" fill="none" stroke="var(--line)" rx="8"/>
+<rect x="54.2" y="343.2" width="16.0" height="43.8" fill="var(--accent)" opacity="0.85"/>
+<rect x="75.2" y="295.0" width="16.0" height="92.0" fill="var(--accent)" opacity="0.85"/>
+<rect x="96.1" y="258.2" width="16.0" height="128.8" fill="var(--accent)" opacity="0.85"/>
+<rect x="117.1" y="236.7" width="16.0" height="150.3" fill="var(--accent)" opacity="0.85"/>
+<rect x="138.1" y="229.2" width="16.0" height="157.8" fill="var(--accent)" opacity="0.85"/>
+<rect x="159.0" y="232.4" width="16.0" height="154.6" fill="var(--accent)" opacity="0.85"/>
+<rect x="180.0" y="242.7" width="16.0" height="144.3" fill="var(--accent)" opacity="0.85"/>
+<rect x="201.0" y="257.1" width="16.0" height="129.9" fill="var(--accent)" opacity="0.85"/>
+<rect x="221.9" y="273.3" width="16.0" height="113.7" fill="var(--accent)" opacity="0.85"/>
+<rect x="242.9" y="289.8" width="16.0" height="97.2" fill="var(--accent)" opacity="0.85"/>
+<rect x="263.9" y="305.3" width="16.0" height="81.7" fill="var(--accent)" opacity="0.85"/>
+<rect x="284.8" y="319.4" width="16.0" height="67.6" fill="var(--accent)" opacity="0.85"/>
+<line x1="45" y1="387" x2="315" y2="387" stroke="var(--line)"/>
+<text x="50" y="287" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="var(--ink)">Neg. Binomial(3, 0.3)</text>
+<text x="50" y="405" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="var(--soft)">E = 7.03</text>
+<rect x="345" y="265" width="300" height="150" fill="none" stroke="var(--line)" rx="8"/>
+<rect x="368.9" y="360.8" width="14.8" height="26.2" fill="var(--accent)" opacity="0.85"/>
+<rect x="388.3" y="282.4" width="14.8" height="104.6" fill="var(--accent)" opacity="0.85"/>
+<rect x="407.7" y="177.8" width="14.8" height="209.2" fill="var(--accent)" opacity="0.85"/>
+<rect x="427.1" y="108.0" width="14.8" height="279.0" fill="var(--accent)" opacity="0.85"/>
+<rect x="446.5" y="108.0" width="14.8" height="279.0" fill="var(--accent)" opacity="0.85"/>
+<rect x="465.9" y="163.8" width="14.8" height="223.2" fill="var(--accent)" opacity="0.85"/>
+<rect x="485.3" y="238.2" width="14.8" height="148.8" fill="var(--accent)" opacity="0.85"/>
+<rect x="504.7" y="302.0" width="14.8" height="85.0" fill="var(--accent)" opacity="0.85"/>
+<rect x="524.1" y="344.5" width="14.8" height="42.5" fill="var(--accent)" opacity="0.85"/>
+<rect x="543.5" y="368.1" width="14.8" height="18.9" fill="var(--accent)" opacity="0.85"/>
+<rect x="562.9" y="379.4" width="14.8" height="7.6" fill="var(--accent)" opacity="0.85"/>
+<rect x="582.3" y="384.3" width="14.8" height="2.7" fill="var(--accent)" opacity="0.85"/>
+<rect x="601.7" y="386.1" width="14.8" height="0.9" fill="var(--accent)" opacity="0.85"/>
+<line x1="360" y1="387" x2="630" y2="387" stroke="var(--line)"/>
+<text x="365" y="287" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="var(--ink)">Poisson(4)</text>
+<text x="365" y="405" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="var(--soft)">E = 4.00</text>
+<rect x="660" y="265" width="300" height="150" fill="none" stroke="var(--line)" rx="8"/>
+<rect x="689.6" y="274.5" width="38.5" height="112.5" fill="var(--accent)" opacity="0.85"/>
+<rect x="737.8" y="83.2" width="38.5" height="303.8" fill="var(--accent)" opacity="0.85"/>
+<rect x="785.9" y="61.0" width="38.5" height="326.0" fill="var(--accent)" opacity="0.85"/>
+<rect x="834.1" y="205.9" width="38.5" height="181.1" fill="var(--accent)" opacity="0.85"/>
+<rect x="882.2" y="330.1" width="38.5" height="56.9" fill="var(--accent)" opacity="0.85"/>
+<line x1="675" y1="387" x2="945" y2="387" stroke="var(--line)"/>
+<text x="680" y="287" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="var(--ink)">Hypergeom(60,9,12)</text>
+<text x="680" y="405" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="var(--soft)">E = 1.74</text>
+</svg>

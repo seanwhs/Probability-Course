@@ -1,0 +1,109 @@
+{
+  "schema": "pp.bank.v1",
+  "phase": 2,
+  "title": "Phase 2 problem bank — Discrete Random Variables",
+  "problems": [
+    {
+      "id": "q-p2-01",
+      "type": "numeric",
+      "difficulty": "warm",
+      "tags": ["binomial", "moments"],
+      "illustrative": true,
+      "singaporeTheme": "clinic.screening",
+      "stem": "X ~ Binomial(30, 0.067) counts positives among 30 screened people (p is the illustrative Phase 1 pooled positive rate). Compute E[X] and SD(X) to two decimals.",
+      "answer": "E[X] = 2.01, SD = 1.37",
+      "solution": "$E[X] = np = 2.01$. $\\mathrm{Var} = np(1-p) = 30 \\times 0.067 \\times 0.933 = 1.8753$, so SD $= 1.3690$. Nine positives (the Phase 6 story's data) sits $\\approx (9 - 2.01)/1.37 = 5.1$ SDs above the model's center."
+    },
+    {
+      "id": "q-p2-02",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["poisson"],
+      "illustrative": true,
+      "singaporeTheme": "service.counter",
+      "stem": "Walk-ins per 10 minutes ~ Poisson(2.1). Compute P(0), P(≤ 2), and P(≥ 4), to two decimals each.",
+      "answer": "P(0) = 0.12, P(≤2) = 0.65, P(≥4) = 0.16",
+      "solution": "$P(0) = e^{-2.1} = 0.1225$. $P(\\leq 2) = e^{-2.1}(1 + 2.1 + 2.205) = 0.6496$. $P(\\geq 4) = 1 - P(\\leq 3) = 1 - 0.8386 = 0.1614$ (add the $k=3$ term $e^{-2.1} \\cdot 2.1^3/6 = 0.1890$)."
+    },
+    {
+      "id": "q-p2-03",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["geometric"],
+      "illustrative": true,
+      "singaporeTheme": "skillsfuture.upskilling",
+      "stem": "A learner passes each attempt with probability 0.55, attempts independent. Compute P(finish within 3 attempts) and E[number of attempts].",
+      "answer": "0.9089 and 1.8182",
+      "solution": "$P(X \\leq 3) = 1 - (1 - 0.55)^3 = 1 - 0.091125 = 0.908875$. $E[X] = 1/p = 1/0.55 = 1.8182$. For the negative binomial version (2nd certificate), $E = r/p = 3.64$."
+    },
+    {
+      "id": "q-p2-04",
+      "type": "multiple-choice",
+      "difficulty": "core",
+      "tags": ["approximation", "poisson"],
+      "stem": "For which pair is the Poisson approximation to the binomial most defensible?",
+      "choices": ["Binomial(200, 0.01) ≈ Poisson(2)", "Binomial(20, 0.5) ≈ Poisson(10)", "Binomial(50, 0.2) ≈ Poisson(10)", "Any binomial with n ≥ 100"],
+      "answer": "Binomial(200, 0.01) ≈ Poisson(2)",
+      "solution": "The approximation is a rare-event limit: $n$ large AND $p$ small with $\\lambda = np$ moderate. Binomial(200, 0.01) errs by 0.34% on $P(X \\leq 1)$; Binomial(20, 0.5) errs by 224% on $P(X \\leq 5)$ — the trap lab's numbers. Option D ignores $p$ entirely, which is the trap."
+    },
+    {
+      "id": "q-p2-05",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["hypergeometric"],
+      "illustrative": true,
+      "singaporeTheme": "port.logistics",
+      "stem": "Sample 12 of 60 containers, 9 flagged. Compute P(exactly 2 flagged) to four decimals and E[X].",
+      "answer": "0.3287 and 1.8",
+      "solution": "$P(X=2) = \\binom{9}{2}\\binom{51}{10}/\\binom{60}{12} = 36 \\times \\binom{51}{10}/\\binom{60}{12} = 0.328720$. $E[X] = nK/N = 12 \\times 9/60 = 1.8$ — the mean matches the binomial(12, 0.15) model (linearity), only the variance ($1.2447$ vs $1.53$) and tails differ via the finite population correction."
+    },
+    {
+      "id": "q-p2-06",
+      "type": "numeric",
+      "difficulty": "warm",
+      "tags": ["negative-binomial"],
+      "stem": "Attempts until the 2nd success, p = 0.4 per attempt. Compute E[total attempts] and Var(total attempts).",
+      "answer": "E = 5, Var = 7.5",
+      "solution": "Negative binomial (trials to $r$-th success): $E = r/p = 2/0.4 = 5$; $\\mathrm{Var} = r(1-p)/p^2 = 2 \\times 0.6/0.16 = 7.5$. The simulation check (100k draws, seed 20260203) gives 5.0175."
+    },
+    {
+      "id": "q-p2-07",
+      "type": "short-derivation",
+      "difficulty": "stretch",
+      "tags": ["poisson-limit"],
+      "stem": "Derive the Binomial → Poisson limit: with λ = np fixed, p = λ/n, show P(X = k) → e^{−λ}λ^k/k!. State the role of each of the four factors.",
+      "answer": "Factors: n!/((n−k)! n^k) → 1; λ^k/k! constant; (1 − λ/n)^n → e^{−λ}; (1 − λ/n)^{−k} → 1.",
+      "solution": "Write $\\binom{n}{k}(\\lambda/n)^k(1-\\lambda/n)^{n-k} = \\underbrace{\\frac{n!}{(n-k)!\\,n^k}}_{\\to 1} \\cdot \\underbrace{\\frac{\\lambda^k}{k!}}_{\\text{const}} \\cdot \\underbrace{\\left(1 - \\tfrac{\\lambda}{n}\\right)^n}_{\\to e^{-\\lambda}} \\cdot \\underbrace{\\left(1 - \\tfrac{\\lambda}{n}\\right)^{-k}}_{\\to 1}$. The third factor is the compound-interest limit; the first and fourth die because $k$ is fixed. The condition $p \\to 0$ is load-bearing — it is a rare-event limit, not a large-$n$ limit (see q-p2-04)."
+    },
+    {
+      "id": "q-p2-08",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["poisson", "superposition"],
+      "illustrative": true,
+      "singaporeTheme": "service.counter",
+      "stem": "Two independent streams arrive at 3/hour and 5/hour. For the merged stream, compute P(> 5 arrivals in a 30-minute window), to four decimals.",
+      "answer": 0.2149,
+      "solution": "Merged rate 8/hour → 30-minute window is Poisson(4): $P(>5) = 1 - e^{-4}\\sum_{k=0}^{5} 4^k/k! = 1 - 0.78513 = 0.21487$. Superposition: independent Poissons add; the window rate is $8 \\times 0.5 = 4$."
+    },
+    {
+      "id": "q-p2-09",
+      "type": "multiple-choice",
+      "difficulty": "warm",
+      "tags": ["memorylessness", "hazard"],
+      "stem": "Under Geometric(p), what is P(success on attempt k+1 | failed first k attempts)?",
+      "choices": ["p, for every k", "increasing in k", "1 − (1−p)^k", "p·(1−p)^k"],
+      "answer": "p, for every k",
+      "solution": "$P(X = k+1 \\mid X > k) = P(X = k+1)/P(X > k) = pq^k/q^k = p$ — the hazard is flat forever (memorylessness). If a cohort's estimated hazard trends with $k$, the geometric model is mis-specified (the trap lab's diagnostic)."
+    },
+    {
+      "id": "q-p2-10",
+      "type": "numeric",
+      "difficulty": "stretch",
+      "tags": ["variance", "overdispersion"],
+      "stem": "Compare Var of Binomial(20, 0.5) with Var of its Poisson(10) approximation. Which is larger, and by what mechanism?",
+      "answer": "Poisson: 10 vs 5; the approximation drops the (1−p) factor, i.e. treats p as if it were 0 where variance is concerned",
+      "solution": "$\\mathrm{Var}(\\text{Bin}) = np(1-p) = 5$; $\\mathrm{Var}(\\text{Pois}) = \\lambda = 10$. The Poisson limit keeps the mean $np$ but its variance formula $\\lambda = np$ silently assumes $1 - p = 1$. Overdispersion by exactly $np^2 = 5$ here — Le Cam's $2np^2$ total-variation bound (measure note) is the rigorous echo of the same mechanism."
+    }
+  ]
+}

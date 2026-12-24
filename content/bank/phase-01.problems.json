@@ -1,0 +1,112 @@
+{
+  "schema": "pp.bank.v1",
+  "phase": 1,
+  "title": "Phase 1 problem bank — Foundations & Combinatorics",
+  "problems": [
+    {
+      "id": "q-p1-01",
+      "type": "multiple-choice",
+      "difficulty": "warm",
+      "tags": ["bayes", "base-rate"],
+      "skill": "algebra.hs",
+      "illustrative": true,
+      "singaporeTheme": "clinic.screening",
+      "stem": "A screening test has sensitivity 0.90 and specificity 0.95; prevalence is 0.02 (illustrative modeling parameters). A person tests positive. What is P(disease | positive)?",
+      "choices": ["0.269", "0.900", "0.950", "0.020"],
+      "answer": "0.269",
+      "solution": "Bayes with total probability in the denominator: $P(+) = 0.90 \\times 0.02 + 0.05 \\times 0.98 = 0.067$. Numerator $P(+ \\cap D) = 0.018$. Posterior $= 0.018/0.067 = 0.2687$. The distractor 0.900 is the sensitivity — the conditioning fallacy this phase's trap lab trains against."
+    },
+    {
+      "id": "q-p1-02",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["bayes", "prevalence-sweep"],
+      "illustrative": true,
+      "singaporeTheme": "clinic.screening",
+      "stem": "The same test (sensitivity 0.90, specificity 0.95) is used where prevalence is 0.001. Compute P(disease | positive) to four decimals.",
+      "answer": 0.0177,
+      "solution": "$P(+) = 0.9 \\times 0.001 + 0.05 \\times 0.999 = 0.0009 + 0.04995 = 0.05085$. Posterior $= 0.0009 / 0.05085 = 0.017700$. A positive result now means a 1.8% chance — the machine did not change, the base rate did."
+    },
+    {
+      "id": "q-p1-03",
+      "type": "short-derivation",
+      "difficulty": "core",
+      "tags": ["conditional", "asymmetry"],
+      "stem": "Given $P(A) = 0.4$, $P(B) = 0.25$, $P(A \\cap B) = 0.15$, compute both $P(A \\mid B)$ and $P(B \\mid A)$, and state in one sentence why they differ.",
+      "answer": "P(A|B) = 0.6; P(B|A) = 0.375; conditioning shrinks the world to different events, so the two conditionals are generally different quantities.",
+      "solution": "$P(A \\mid B) = P(A \\cap B)/P(B) = 0.15/0.25 = 0.60$. $P(B \\mid A) = P(A \\cap B)/P(A) = 0.15/0.4 = 0.375$. The same intersection is divided by different bases: $P(A \\mid B)$ lives in the world where $B$ happened, $P(B \\mid A)$ in the world where $A$ happened. Reversing conditionals without Bayes is the structural error behind the base-rate trap."
+    },
+    {
+      "id": "q-p1-04",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["inclusion-exclusion"],
+      "illustrative": true,
+      "singaporeTheme": "transit.headway",
+      "stem": "An anti-fraud screen reviews 120 commuters. Rule A trips for 45, B for 30, C for 25; pairwise overlaps 12, 10, 8; all three for 3 (illustrative modeling parameters). How many commuters are flagged by at least one rule?",
+      "answer": 73,
+      "solution": "$|A \\cup B \\cup C| = 45 + 30 + 25 - 12 - 10 - 8 + 3 = 73$. Naive summing gives 123 > 120 — the pairwise corrections are not cosmetic. Exactly-one count: $73 - 30 + 6 = 49$; never flagged: 47."
+    },
+    {
+      "id": "q-p1-05",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["combinatorics", "complement-trick"],
+      "stem": "Five working adults compare birthdays (365 equally likely days, ignore leap years). What is P(at least two share a birthday), to four decimals?",
+      "answer": 0.0271,
+      "solution": "Complement: all distinct $= \\frac{365 \\cdot 364 \\cdot 363 \\cdot 362 \\cdot 361}{365^5} = 0.972864$. So $P = 1 - 0.972864 = 0.027136$. The complement trick avoids a many-term inclusion–exclusion; at $n = 40$ the same product gives 0.8912 — the growth is dramatically nonlinear."
+    },
+    {
+      "id": "q-p1-06",
+      "type": "multiple-choice",
+      "difficulty": "warm",
+      "tags": ["independence", "disjointness"],
+      "stem": "Which statement is always true?",
+      "choices": ["Mutually exclusive events with positive probabilities are dependent", "Mutually exclusive events are independent whenever both have positive probability", "Independence implies mutual exclusivity", "P(A|B) = P(A) for mutually exclusive A, B with P(B) > 0"],
+      "answer": "Mutually exclusive events with positive probabilities are dependent",
+      "solution": "Disjoint: $P(A \\cap B) = 0$, but $P(A)P(B) > 0$, so the product rule fails — they are dependent (knowing $A$ happened rules out $B$). The other options reverse or overstate the relationship."
+    },
+    {
+      "id": "q-p1-07",
+      "type": "numeric",
+      "difficulty": "warm",
+      "tags": ["counting"],
+      "illustrative": true,
+      "singaporeTheme": "skillsfuture.upskilling",
+      "stem": "From 8 course candidates: (a) choose a 3-member review team (order irrelevant); (b) assign 3 of them to a Mon/Tue/Wed duty roster (order matters). Give both counts.",
+      "answer": "56 and 336",
+      "solution": "(a) $\\binom{8}{3} = 56$. (b) $8 \\times 7 \\times 6 = 336 = 3! \\times 56$ — the ordering factor is exactly the permutation/combination bridge."
+    },
+    {
+      "id": "q-p1-08",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["total-probability"],
+      "illustrative": true,
+      "singaporeTheme": "service.counter",
+      "stem": "A service counter routes 70% of customers to self-service (10% exceed 10 min) and 30% to a staffed window (45% exceed 10 min). What is P(> 10 min)?",
+      "answer": 0.205,
+      "solution": "Law of total probability: $0.10 \\times 0.70 + 0.45 \\times 0.30 = 0.07 + 0.135 = 0.205$. The reverse (staffed | slow) is Bayes: $0.135/0.205 = 0.6585$."
+    },
+    {
+      "id": "q-p1-09",
+      "type": "numeric",
+      "difficulty": "stretch",
+      "tags": ["bayes", "odds-form"],
+      "illustrative": true,
+      "singaporeTheme": "clinic.screening",
+      "stem": "Using the odds form: prevalence 0.10, sensitivity 0.90, specificity 0.95. Compute the posterior probability of disease given a positive test, to four decimals.",
+      "answer": 0.6667,
+      "solution": "Prior odds $= 0.1/0.9 = 0.1111$; $LR_+ = 0.9/0.05 = 18$; posterior odds $= 2.0$; posterior $= 2/3 = 0.6667$. Same test as q-p1-01, four times the prevalence, 2.5× the posterior — the base rate is doing the work."
+    },
+    {
+      "id": "q-p1-10",
+      "type": "short-derivation",
+      "difficulty": "stretch",
+      "tags": ["axioms", "monotonicity"],
+      "stem": "Using only the three axioms, prove: if $A \\subseteq B$ then $P(A) \\leq P(B)$, and $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+      "answer": "Decompose B = A ⊔ (B∖A) and A ∪ B = A ⊔ (B∖A) ⊔ (A∖B) into disjoint unions; additivity gives P(B) = P(A) + P(B∖A) ≥ P(A) and P(A∪B) = P(A) + P(B∖A) + P(A∖B) = P(A) + P(B) − P(A∩B).",
+      "solution": "Since $B = A \\cup (B \\setminus A)$ is a disjoint union, axiom 3 gives $P(B) = P(A) + P(B \\setminus A) \\geq P(A)$. Similarly $A \\cup B = A \\sqcup (B \\setminus A) \\sqcup (A \\setminus B)$ (all three pieces disjoint), so $P(A \\cup B) = P(A) + P(B\\setminus A) + P(A\\setminus B)$. Substituting $P(B \\setminus A) = P(B) - P(A \\cap B)$ (from the first decomposition applied to $B$) yields inclusion–exclusion. Non-negativity of $P(B \\setminus A)$ is axiom 1."
+    }
+  ]
+}

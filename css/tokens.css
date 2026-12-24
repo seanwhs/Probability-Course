@@ -1,0 +1,130 @@
+/* ============================================================
+   Probability Portal — design tokens (single source of truth)
+   Light + dark themes, WCAG AA minimum (AAA for body text).
+   Fonts: system stacks only — no font binaries, no third-party
+   font requests. Serif = derivations & prose; sans = UI chrome;
+   mono = code & math source.
+   ============================================================ */
+
+:root {
+  /* --- color: light theme (default) --- */
+  --paper: #faf8f5;          /* page background */
+  --paper-raised: #ffffff;   /* cards, panels */
+  --paper-dim: #f1ede7;      /* code blocks, quiet zones */
+  --ink: #21242a;            /* body text — 13.9:1 on paper */
+  --ink-soft: #4c5361;       /* secondary text — 7.0:1 on paper */
+  --ink-faint: #6b7280;      /* meta text — 4.8:1 on paper (AA large/UI) */
+  --line: #ddd6cc;           /* hairlines */
+  --line-strong: #b9b0a2;
+
+  --accent: #0b6b63;         /* deep teal — 5.6:1 on paper */
+  --accent-strong: #084f49;  /* 8.0:1 on paper */
+  --accent-soft: #e3efed;    /* tinted fill */
+  --on-accent: #ffffff;      /* text on accent fills — 6.1:1 */
+
+  --warn: #8a4b0f;           /* illustrative-parameter amber — 6.0:1 on paper */
+  --warn-soft: #f8ecdc;
+  --trap: #8f1d1d;           /* reasoning-trap red — 6.8:1 on paper */
+  --trap-soft: #f7e5e4;
+  --ok: #1a6b3c;             /* self-check success — 5.9:1 on paper */
+  --ok-soft: #e4f1e8;
+
+  --focus: #0b6b63;          /* focus ring */
+  --focus-ring: 0 0 0 3px rgba(11, 107, 99, 0.35);
+  --shadow: 0 1px 2px rgba(33, 36, 42, 0.06), 0 4px 14px rgba(33, 36, 42, 0.07);
+
+  /* --- typography --- */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs--2: clamp(0.72rem, 0.70rem + 0.10vw, 0.80rem);   /* chips, meta */
+  --fs--1: clamp(0.83rem, 0.81rem + 0.10vw, 0.90rem);   /* secondary UI */
+  --fs-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);    /* body */
+  --fs-1: clamp(1.08rem, 1.03rem + 0.25vw, 1.22rem);    /* lead */
+  --fs-2: clamp(1.25rem, 1.16rem + 0.45vw, 1.50rem);    /* h3 */
+  --fs-3: clamp(1.42rem, 1.30rem + 0.65vw, 1.85rem);    /* h2 */
+  --fs-4: clamp(1.70rem, 1.48rem + 1.10vw, 2.45rem);    /* h1 */
+  --fs-5: clamp(2.10rem, 1.60rem + 2.60vw, 3.60rem);    /* hero */
+
+  /* --- spacing scale --- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+
+  /* --- radii --- */
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 14px;
+  --r-pill: 999px;
+
+  /* --- layout --- */
+  --measure: 68ch;             /* comfortable reading measure */
+  --content-max: 76rem;
+  --sidebar-w: 17rem;
+  --header-h: 3.5rem;
+}
+
+/* --- dark theme: set by JS (html[data-theme="dark"]); honors OS preference as default --- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14171c;
+    --paper-raised: #1b2027;
+    --paper-dim: #101318;
+    --ink: #e9e7e2;            /* 11.5:1 on paper */
+    --ink-soft: #b8bdc7;       /* 8.3:1 on paper */
+    --ink-faint: #8d939f;      /* 5.1:1 on paper */
+    --line: #2c333d;
+    --line-strong: #454f5c;
+
+    --accent: #43b8ac;         /* 7.9:1 on paper */
+    --accent-strong: #6fd3c7;  /* 11.3:1 on paper */
+    --accent-soft: #1d3431;
+    --on-accent: #07211e;      /* text on accent fills — 8.9:1 */
+
+    --warn: #f0b352;           /* 8.0:1 on paper */
+    --warn-soft: #33270f;
+    --trap: #f2908d;           /* 7.6:1 on paper */
+    --trap-soft: #341716;
+    --ok: #7cc98f;             /* 7.9:1 on paper */
+    --ok-soft: #12291a;
+
+    --focus: #43b8ac;
+    --focus-ring: 0 0 0 3px rgba(67, 184, 172, 0.40);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
+}
+[data-theme="dark"] {
+  --paper: #14171c;
+  --paper-raised: #1b2027;
+  --paper-dim: #101318;
+  --ink: #e9e7e2;
+  --ink-soft: #b8bdc7;
+  --ink-faint: #8d939f;
+  --line: #2c333d;
+  --line-strong: #454f5c;
+
+  --accent: #43b8ac;
+  --accent-strong: #6fd3c7;
+  --accent-soft: #1d3431;
+  --on-accent: #07211e;
+
+  --warn: #f0b352;
+  --warn-soft: #33270f;
+  --trap: #f2908d;
+  --trap-soft: #341716;
+  --ok: #7cc98f;
+  --ok-soft: #12291a;
+
+  --focus: #43b8ac;
+  --focus-ring: 0 0 0 3px rgba(67, 184, 172, 0.40);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* --- SVG diagrams inherit theme via currentColor fallbacks --- */
+svg.themed { color: var(--ink); }

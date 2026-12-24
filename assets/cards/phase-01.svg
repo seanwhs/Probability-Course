@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" >
+<rect width="600" height="450" fill="#faf8f5"/>
+<rect x="0" y="0" width="600" height="10" fill="#0b6b63"/>
+<text x="44" y="92" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="20" font-weight="bold" fill="#0b6b63" letter-spacing="3">PHASE 01</text>
+<circle cx="300" cy="160" r="10" fill="#0b6b63"/>
+<circle cx="220" cy="250" r="10" fill="#b45309"/><circle cx="380" cy="250" r="10" fill="#b45309"/>
+<line x1="300" y1="170" x2="220" y2="240" stroke="#21242a" stroke-width="3"/><line x1="300" y1="170" x2="380" y2="240" stroke="#21242a" stroke-width="3"/>
+<text x="140" y="300" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="15" fill="#4c5361">26.9% — the screening posterior</text>
+<text x="44" y="404" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="bold" fill="#21242a">Foundations &amp; Combinatorics</text>
+<text x="44" y="430" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#4c5361">axioms · Bayes · counting · prereq: algebra.hs</text>
+</svg>

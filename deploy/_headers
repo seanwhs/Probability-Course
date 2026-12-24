@@ -1,0 +1,19 @@
+# Immutable, content-hashed first-party assets (build.mjs emits name.<hash10>.ext)
+/css/*
+/js/*
+/content/*
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The lookup table: short TTL so deploys propagate quickly
+/manifest.json
+  Cache-Control: public, max-age=300, must-revalidate
+
+# HTML: short TTL, always revalidate
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# The two pinned CDNs are third-party (Pyodide v0.29.5, KaTeX 0.19.1) and carry
+# their own headers; jsdelivr serves immutable versioned URLs already.

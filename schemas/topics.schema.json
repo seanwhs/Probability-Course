@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://probability-portal.local/schemas/topics.schema.json",
+  "title": "Phase content (topics, blocks, rigor levels, stories, labs, traps)",
+  "description": "One instance per phase: content/phase-0N.json. Every block is authored exactly once with a single rigor level; the renderer filters. rigor ranks: applied=1, calculus=2, measure=3. A mode with rank r shows blocks with rigor rank <= r.",
+  "type": "object",
+  "required": ["id", "number", "title", "subtitle", "prereqs", "prereqNote", "estMinutes", "summary", "topics", "stories", "traps", "labs", "bankRef"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^phase-0[1-6]$" },
+    "number": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "title": { "type": "string", "minLength": 3 },
+    "subtitle": { "type": "string", "minLength": 3 },
+    "prereqs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["algebra.hs", "series.basic", "calc.single", "calc.multi", "mgf", "linear.algebra"]
+      }
+    },
+    "prereqNote": { "type": "string", "minLength": 10, "description": "Shown as a warn-only notice when entering out of order." },
+    "estMinutes": { "type": "integer", "minimum": 20 },
+    "summary": { "type": "string", "minLength": 40 },
+    "topics": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "blocks"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^p[1-6]-[a-z0-9-]+$" },
+          "title": { "type": "string", "minLength": 3 },
+          "blocks": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/block" } }
+        }
+      }
+    },
+    "stories": { "type": "array", "items": { "$ref": "#/definitions/story" } },
+    "traps": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/trap" } },
+    "labs": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/lab" } },
+    "bankRef": { "type": "string", "pattern": "^bank/phase-0[1-6]\\.problems\\.json$" }
+  },
+  "definitions": {
+    "block": {
+      "type": "object",
+      "required": ["kind", "rigor"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["prose", "definition", "derivation", "measure-note", "example", "story", "selfcheck", "lab", "trap", "formula", "image"]
+        },
+        "rigor": {
+          "type": "string",
+          "enum": ["applied", "calculus", "measure"],
+          "description": "Rank 1/2/3. Applied mode shows rank<=1, Calculus rank<=2, Measure-Theoretic all."
+        },
+        "title": { "type": "string" },
+        "md": { "type": "string", "description": "Markdown body with $…$/$$…$$ math. Required for prose, definition, derivation, measure-note, example, formula." },
+        "labId": { "type": "string", "pattern": "^lab-p[1-6]-[a-z0-9-]+$", "description": "For kind=lab." },
+        "trapId": { "type": "string", "pattern": "^trap-p[1-6]-[a-z0-9-]+$", "description": "For kind=trap." },
+        "storyId": { "type": "string", "pattern": "^story-p[1-6]-[a-z0-9-]+$", "description": "For kind=story." },
+        "src": { "type": "string", "pattern": "^assets/", "description": "For kind=image; resolved through the build manifest." },
+        "alt": { "type": "string", "description": "For kind=image; required alt text." },
+        "caption": { "type": "string", "description": "For kind=image." },
+        "question": { "type": "string", "description": "For kind=selfcheck." },
+        "answer": { "type": "string", "description": "For kind=selfcheck; revealed on demand." },
+        "hint": { "type": "string", "description": "Optional, for kind=selfcheck." }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "enum": ["prose", "definition", "derivation", "measure-note", "example", "formula"] } } },
+          "then": { "required": ["md"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "selfcheck" } } },
+          "then": { "required": ["question", "answer"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "lab" } } },
+          "then": { "required": ["labId"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "trap" } } },
+          "then": { "required": ["trapId"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "story" } } },
+          "then": { "required": ["storyId"] }
+        }
+      ]
+    },
+    "story": {
+      "type": "object",
+      "required": ["id", "title", "theme", "setting", "narrative", "parameters", "linkedTopics", "linkedLabs", "linkedProblems", "tone"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^story-p[1-6]-[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 3 },
+        "theme": {
+          "type": "string",
+          "enum": ["transit.headway", "port.logistics", "clinic.screening", "service.counter", "skillsfuture.upskilling"]
+        },
+        "setting": { "type": "string", "minLength": 20 },
+        "narrative": { "type": "string", "minLength": 40 },
+        "parameters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "value", "unit", "marking"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "value": { "type": ["number", "string"] },
+              "unit": { "type": "string", "minLength": 1 },
+              "note": { "type": "string" },
+              "marking": { "const": "illustrative modeling parameter" }
+            }
+          }
+        },
+        "linkedTopics": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "linkedLabs": { "type": "array", "items": { "type": "string" } },
+        "linkedProblems": { "type": "array", "items": { "type": "string" } },
+        "tone": { "const": "understated" }
+      }
+    },
+    "trap": {
+      "type": "object",
+      "required": ["id", "name", "scenario", "labId", "derivation", "selfcheck", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^trap-p[1-6]-[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 5, "description": "Named trap, e.g. 'Base-rate neglect'." },
+        "scenario": { "type": "string", "minLength": 60, "description": "Reproducible scenario with explicit parameters." },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "value", "unit", "marking"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "value": { "type": ["number", "string"] },
+              "unit": { "type": "string", "minLength": 1 },
+              "note": { "type": "string" },
+              "marking": { "const": "illustrative modeling parameter" }
+            }
+          }
+        },
+        "labId": { "type": "string", "pattern": "^lab-p[1-6]-[a-z0-9-]+$" },
+        "derivation": { "type": "string", "minLength": 60, "description": "Corrective derivation or worked solution (Markdown + math)." },
+        "selfcheck": {
+          "type": "object",
+          "required": ["question", "answer"],
+          "additionalProperties": false,
+          "properties": {
+            "question": { "type": "string", "minLength": 10 },
+            "answer": { "type": "string", "minLength": 5 },
+            "hint": { "type": "string" }
+          }
+        },
+        "links": { "type": "array", "items": { "type": "string" }, "description": "Topic ids this trap reinforces." }
+      }
+    },
+    "lab": {
+      "type": "object",
+      "required": ["id", "title", "packages", "seedPolicy", "sampleSize", "estimator", "observe", "codePath", "expectedOutput"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^lab-p[1-6]-[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 5 },
+        "packages": { "type": "array", "items": { "enum": ["numpy"] }, "description": "Exact package set loaded for this lab in Pyodide." },
+        "seedPolicy": { "type": "string", "minLength": 10, "description": "Seed policy, e.g. 'numpy.random.default_rng(20260101); fixed for reproducibility'." },
+        "sampleSize": { "type": ["integer", "string"], "description": "Repetitions or draws; string allowed for composite values like '20000 trials x 40 learners'." },
+        "estimator": { "type": "string", "minLength": 10 },
+        "observe": { "type": "string", "minLength": 30, "description": "What the reader should observe as n grows." },
+        "codePath": { "type": "string", "pattern": "^labs/lab-p[1-6]-[a-z0-9-]+\\.(py|js)$" },
+        "expectedOutput": { "type": "string", "minLength": 30, "description": "Pinned output shown by the offline fallback." },
+        "widget": { "type": "string", "enum": ["await-demo"], "description": "JS widget lab (no Python runtime needed); codePath points to a .js file." },
+        "trap": { "type": "boolean", "description": "True when the lab is a Reasoning Trap Lab." }
+      }
+    }
+  }
+}

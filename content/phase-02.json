@@ -1,0 +1,295 @@
+{
+  "id": "phase-02",
+  "number": 2,
+  "title": "Discrete Random Variables",
+  "subtitle": "PMFs, CDFs, expectation, variance, and the Bernoulli, Binomial, Geometric, Negative Binomial, Poisson, and Hypergeometric families.",
+  "prereqs": ["series.basic"],
+  "prereqNote": "Phase 2 uses only convergent geometric/binomial sums (\"basic sums/series\"). No calculus is required; the one derivative that appears (the Poisson limit) is derived from the compound-interest limit of $e^x$ and is fully worked in the text.",
+  "estMinutes": 150,
+  "summary": "A random variable is a dictionary from outcomes to numbers, and its PMF is the complete ledger of probabilities. Six families do most real discrete work, and each earns its place by answering one recurring question: how many successes in $n$ tries (Binomial), how long until the first (Geometric) or $r$-th (Negative Binomial) success, how many rare events in a window (Poisson), how many flagged items in a sample without replacement (Hypergeometric). This phase also introduces the portal's two approximation traps: the Poisson approximation applied where $\\lambda$ is not small, and the memorylessness assumption read as \"success is due\".",
+  "topics": [
+    {
+      "id": "p2-pmf-cdf",
+      "title": "PMF, CDF, expectation, variance",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "A **discrete random variable** $X$ takes values in a countable set, and its **probability mass function** (PMF) $p_X(x) = P(X = x)$ is the complete specification: every question about $X$ is a weighted sum over the PMF. The **cumulative distribution function** (CDF) $F_X(x) = P(X \\leq x)$ packages the same information cumulatively and works for continuous variables later, which is why the two views are taught together. A PMF must be non-negative and sum to 1 — the discrete face of Kolmogorov's axioms."
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "Expectation and variance",
+          "md": "The **expectation** is the long-run average, a probability-weighted mean:\n$$E[X] = \\sum_x x\\, p_X(x) \\qquad E[g(X)] = \\sum_x g(x)\\, p_X(x) \\;\\; \\text{(law of the unconscious statistician)}$$\nThe **variance** measures spread around the mean:\n$$\\mathrm{Var}(X) = E[(X - E[X])^2] = E[X^2] - (E[X])^2 \\qquad \\mathrm{SD}(X) = \\sqrt{\\mathrm{Var}(X)}$$\nTwo linearity facts carry most of the work: $E[aX + b] = aE[X] + b$ always, and $\\mathrm{Var}(aX + b) = a^2\\,\\mathrm{Var}(X)$; for **independent** $X_1, \\ldots, X_n$, variances add: $\\mathrm{Var}(\\sum X_i) = \\sum \\mathrm{Var}(X_i)$."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "One die, two views",
+          "md": "For a fair die: $E[X] = (1+2+\\cdots+6)/6 = 3.5$, $E[X^2] = 91/6 = 15.1667$, so $\\mathrm{Var}(X) = 15.1667 - 12.25 = 2.9167$ and the SD is about $1.708$. Note $E[X]$ is not a possible value — expectation averages over the distribution, it is not \"the value you expect\". That reading confusion is worth killing early because the trap labs later hinge on it (a mean lead time of 8.5 days tells you nothing about the chance of exceeding 10 days)."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Expectation as a Lebesgue integral",
+          "md": "In the measure-theoretic frame, $E[X] = \\int_\\Omega X\\, dP$ is a Lebesgue integral of the random variable $X: \\Omega \\to \\mathbb{R}$ (a measurable function). The definition is layered: for $X \\geq 0$ it is the supremum of simple-function approximations, and $E[X]$ for general $X$ is defined only when $E[X^+]$ and $E[X^-]$ are not both infinite. Countable additivity gives linearity of expectation with **no independence needed** — the applied track uses this constantly. The subtlety the applied track hides: an expectation can be infinite or undefined (St. Petersburg), and $E[g(X)] \\neq g(E[X])$ except for affine $g$ — Jensen's gap is exactly what the delta method (Phase 5) quantifies."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "A random variable takes value 0 with probability 0.7 and value 10 with probability 0.3. What are E[X] and SD(X), to two decimals?",
+          "answer": "E[X]=3.00, SD=4.58",
+          "hint": "E[X²] = 100 × 0.3 = 30; variance = 30 − 9 = 21."
+        }
+      ]
+    },
+    {
+      "id": "p2-bernoulli-binomial",
+      "title": "Bernoulli and Binomial",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "The **Bernoulli($p$)** variable is one trial: 1 with probability $p$, 0 otherwise ($E = p$, $\\mathrm{Var} = p(1-p)$). The **Binomial$(n, p)$** counts successes in $n$ independent trials with a constant success probability — the sum of $n$ independent Bernoullis. It is the right model whenever three conditions hold together: fixed number of trials, constant $p$, independence between trials. Break any one and the model lies: variable $p$ suggests a mixture, dependence suggests Markov chains (Phase 6), and \"number of trials\" that depends on outcomes suggests Negative Binomial or stopping-rule models."
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "Binomial PMF and moments",
+          "md": "$$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}, \\quad k = 0, 1, \\ldots, n$$\n$$E[X] = np \\qquad \\mathrm{Var}(X) = np(1-p)$$\nThe variance being $np(1-p)$ rather than $np$ is the finite-$n$ correction that the Poisson approximation (Var $= \\lambda = np$) quietly drops — one reason the approximation always slightly overdisperses the binomial it replaces."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Thirty screens, how many positive?",
+          "md": "Continuing the Phase 1 clinic story: with prevalence 2%, sensitivity 0.90, specificity 0.95, one person's positive-test probability is $p = 0.9 \\times 0.02 + 0.05 \\times 0.98 = 0.067$. Among $n = 30$ independently screened people, $X \\sim \\text{Binomial}(30, 0.067)$: expect $E[X] = 2.01$ positives, $\\mathrm{SD} = \\sqrt{30 \\times 0.067 \\times 0.933} = 1.37$. So the Phase 6 scenario \"9 positives in 30 tests\" is about $E + 5\\,{\\rm SD}$ away from the model's center — either remarkable data or the illustrative $p$ does not apply to that cohort; both readings are legitimate, conflating them is not."
+        },
+        {
+          "kind": "image",
+          "rigor": "applied",
+          "src": "assets/diagrams/pmf-cluster.svg",
+          "alt": "Bar charts of the six discrete families: Bernoulli, Binomial(10, 0.3), Geometric(0.25), Negative Binomial(3, 0.3), Poisson(4), and Hypergeometric(60, 9, 12)",
+          "caption": "The six discrete families at a glance. Left to right: one trial, counts in fixed tries, waiting time to first success, waiting time to r-th success, rare-event counts, sampling without replacement."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "X ~ Binomial(30, 0.067). What is E[X] − SD(X), to one decimal place?",
+          "answer": "0.6",
+          "hint": "E = 2.01; SD ≈ 1.37."
+        }
+      ]
+    },
+    {
+      "id": "p2-geometric-negbin",
+      "title": "Geometric and Negative Binomial",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Flip the question from \"how many successes\" to \"how long until success\" and you get the waiting-time families. The **Geometric($p$)** counts trials up to and including the first success ($E = 1/p$, $\\mathrm{Var} = (1-p)/p^2$); the **Negative Binomial($r, p$)** counts trials up to the $r$-th success ($E = r/p$, $\\mathrm{Var} = r(1-p)/p^2$). Both assume independent attempts with constant $p$ — which makes them the natural first model for retakes, retries, and re-approvals, and the first model to question when real processes learn, fatigue, or drift."
+        },
+        {
+          "kind": "story",
+          "rigor": "applied",
+          "storyId": "story-p2-skillsfuture"
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "Memorylessness — and its exact scope",
+          "md": "For a Geometric($p$) waiting time $X$ (support $\\{1, 2, \\ldots\\}$) and $q = 1 - p$:\n$$P(X > k) = q^k \\qquad P(X > k + s \\mid X > s) = P(X > k)$$\nThe second line is **memorylessness**: surviving $s$ attempts resets the clock exactly. Its scope is precise: it holds for the geometric (discrete) and exponential (continuous, Phase 3) and for no other standard family. It does **not** say \"success is due\" — the hazard $P(X = k+1 \\mid X \\geq k) = p$ is flat forever."
+        },
+        {
+          "kind": "trap",
+          "rigor": "applied",
+          "trapId": "trap-p2-memorylessness"
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Two sums every learner should re-derive once",
+          "md": "For the geometric PMF $p(k) = q^{k-1} p$: total mass is $p \\sum_{k \\geq 1} q^{k-1} = p/(1-q) = 1$ (geometric series). The mean follows from the derivative trick: $\\sum_{k\\geq1} k q^{k-1} = 1/(1-q)^2$, so $E[X] = p/(1-q)^2 = 1/p$. For the negative binomial, the PMF with $k$ failures before the $r$-th success is $\\binom{r + k - 1}{k} q^k p^r$ — Pascal's triangle in disguise — and the sum $\\sum_k \\binom{r+k-1}{k} q^k = (1-q)^{-r}$ is the negative binomial series that names the family. The same series, read in reverse, is the moment-generating-function-free route to the Poisson limit in the next topic."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "A learner passes each attempt with probability 0.55 (independent). What is P(finishing within 3 attempts)?",
+          "answer": "0.91",
+          "hint": "1 − q³ with q = 0.45: 1 − 0.091125 = 0.908875."
+        }
+      ]
+    },
+    {
+      "id": "p2-poisson",
+      "title": "Poisson and the approximation question",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "The **Poisson($\\lambda$)** distribution counts events in a fixed window when arrivals are independent, one at a time, at a constant average rate $\\lambda$ — service-counter walk-ins, system alerts, typos per page. Its PMF is $e^{-\\lambda} \\lambda^k / k!$, and it is the rare distribution whose mean and variance are the same number. The Poisson is also, famously, a limit of binomials — and that approximation is this phase's second named trap: it is excellent when $n$ is large and $p$ small with $\\lambda = np$ moderate, and terrible when the binomial it replaces is not rare-event shaped."
+        },
+        {
+          "kind": "story",
+          "rigor": "applied",
+          "storyId": "story-p2-service-counter"
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "Poisson PMF, moments, additivity",
+          "md": "$$P(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}, \\quad k = 0, 1, 2, \\ldots \\qquad E[X] = \\mathrm{Var}(X) = \\lambda$$\nIf $X \\sim \\text{Poisson}(\\lambda_1)$ and $Y \\sim \\text{Poisson}(\\lambda_2)$ are independent, then $X + Y \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$ — superposition — and conditioning $X + Y = n$ splits $X$ as Binomial$(n, \\lambda_1/(\\lambda_1 + \\lambda_2))$ — thinning. Phase 6 upgrades both facts to full stochastic processes."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "The Binomial → Poisson limit, honestly stated",
+          "md": "Fix $\\lambda = np$ and let $n \\to \\infty$, $p = \\lambda/n \\to 0$:\n$$\\binom{n}{k} p^k (1-p)^{n-k} = \\frac{n!}{k!(n-k)!} \\left(\\frac{\\lambda}{n}\\right)^k \\left(1 - \\frac{\\lambda}{n}\\right)^n \\left(1 - \\frac{\\lambda}{n}\\right)^{-k}$$\nFour factors: $n!/((n-k)!\\, n^k) \\to 1$; $\\lambda^k/k!$ stays; $(1 - \\lambda/n)^n \\to e^{-\\lambda}$ (the compound-interest limit); $(1-\\lambda/n)^{-k} \\to 1$. Product: $e^{-\\lambda}\\lambda^k/k!$. The limit needs **$p \\to 0$ with $\\lambda$ fixed** — it is a rare-event limit, not a large-$n$ limit. Reading it as \"Poisson whenever $n$ is big\" is precisely the misapplication the trap lab quantifies: for Binomial$(20, 0.5)$ with $\\lambda = 10$, the approximation inflates the lower tail by 224%."
+        },
+        {
+          "kind": "trap",
+          "rigor": "applied",
+          "trapId": "trap-p2-misapplied-approximation"
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Total variation distance",
+          "md": "The precise statement behind \"the approximation is good\" is a bound on the total variation distance $d_{TV}(\\text{Binomial}(n,p), \\text{Poisson}(np)) \\leq 2np^2$ (Le Cam's inequality): uniform over all events $A \\subseteq \\{0,1,\\ldots\\}$, the two distributions differ by at most $2np^2$. This is the measure-mode way to say that the error is governed by $p^2$ per trial, not by $\\lambda$ alone — the rigorous skeleton under the rule of thumb \"$p$ must be small\". Le Cam's bound is the firstStop on the road to Stein's method, which powers much of modern distributional approximation."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "Walk-ins per 10-minute window ~ Poisson(2.1). What is P(no walk-ins), to two decimals?",
+          "answer": "0.12",
+          "hint": "e^(−2.1) = 0.122456."
+        }
+      ]
+    },
+    {
+      "id": "p2-hypergeometric",
+      "title": "Hypergeometric: sampling without replacement",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Sample $n$ items **without** replacement from a population of $N$ containing $K$ special items, and count specials: the Hypergeometric$(N, K, n)$. Every draw changes the pool, so trials are dependent by construction — the binomial's independence assumption fails by design. The binomial with $p = K/N$ is then an approximation whose quality improves as $n/N$ shrinks (the pool barely changes), which gives a clean rule: when you sample a large share of a small population, do not use the binomial."
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "Hypergeometric PMF and moments",
+          "md": "$$P(X = k) = \\frac{\\binom{K}{k} \\binom{N-K}{n-k}}{\\binom{N}{n}}$$\n$$E[X] = n \\frac{K}{N} \\qquad \\mathrm{Var}(X) = n \\frac{K}{N}\\left(1 - \\frac{K}{N}\\right) \\frac{N - n}{N - 1}$$\nThe variance carries the **finite population correction** $(N-n)/(N-1)$: without replacement there is less randomness than with (at $n = N$ the variance is 0 — you have the whole population)."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Container inspection at the port",
+          "md": "A compliance check (illustrative modeling parameter) samples $n = 12$ of $N = 60$ containers on a vessel, of which $K = 9$ carry incomplete declarations. $P(X = 2) = \\binom{9}{2}\\binom{51}{10}/\\binom{60}{12} = 0.328720$; the naive binomial$(12, 0.15)$ answer is 0.292358 — an 11% relative error because $n/N = 0.20$ is far from negligible. The mean $E[X] = 12 \\times 9/60 = 1.8$ is identical under both models (linearity does not care about dependence); only the variance and tail probabilities differ. Estimating a **proportion** is forgiving; pricing a **tail** is not."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "For the container example, what is E[X]?",
+          "answer": "1.8",
+          "hint": "n·K/N = 12 × 9/60."
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-p2-skillsfuture",
+      "title": "Retaking a certification module",
+      "theme": "skillsfuture.upskilling",
+      "setting": "A working adult self-paces through an upskilling module with an end-of-module assessment; the training provider allows retakes.",
+      "narrative": "Model the assessment as independent attempts with a constant pass probability of 0.55 per attempt. Under that model the expected number of attempts is $1/0.55 = 1.82$, the chance of finishing within three attempts is 90.9%, and within five attempts 98.2%. The model also makes a prediction that can be checked against a cohort: the per-attempt hazard $P(\\text{pass on attempt } k \\mid \\text{failed first } k-1)$ must stay flat at 0.55. If instead the hazard rises with $k$ (learners study between attempts) or falls (adverse selection: the persistent ones are weaker), the geometric model is mis-specified — memorylessness is an assumption to be tested, not a property of the world. All numbers are illustrative modeling parameters for a self-paced course scenario, not claims about any provider or national programme.",
+      "parameters": [
+        { "name": "pass probability per attempt", "value": 0.55, "unit": "probability", "note": "assumed constant; testable against cohort hazards", "marking": "illustrative modeling parameter" },
+        { "name": "expected attempts", "value": 1.82, "unit": "attempts", "note": "follows from 1/p", "marking": "illustrative modeling parameter" }
+      ],
+      "linkedTopics": ["p2-geometric-negbin"],
+      "linkedLabs": ["lab-p2-geometric-memoryless"],
+      "linkedProblems": ["q-p2-03", "q-p2-06"],
+      "tone": "understated"
+    },
+    {
+      "id": "story-p2-service-counter",
+      "title": "The service counter's quiet morning",
+      "theme": "service.counter",
+      "setting": "A service counter in a community centre handles document verifications; arrivals are counted in 10-minute windows during the morning shift.",
+      "narrative": "Assume walk-ins arrive independently at a steady average rate of 2.1 per 10-minute window. Then the window count is Poisson(2.1): no arrivals with probability 0.1225, at most two with probability 0.6496, and four or more with probability 0.1614. Staffing rule of thumb from this model: a window with a single officer is idle about an eighth of the time and slammed about one window in six — the exact mix a supervisor plans against. When two counters share one queue, superposition applies: merged arrivals are Poisson(4.2) — Phase 6's thinning lab makes the reverse split rigorous. All figures are illustrative modeling parameters for a service-counter scenario and do not describe any actual agency or centre.",
+      "parameters": [
+        { "name": "arrival rate", "value": 2.1, "unit": "arrivals per 10 min", "marking": "illustrative modeling parameter" },
+        { "name": "P(idle window)", "value": 0.1225, "unit": "probability", "note": "Poisson(2.1) mass at 0", "marking": "illustrative modeling parameter" }
+      ],
+      "linkedTopics": ["p2-poisson"],
+      "linkedLabs": ["lab-p2-binomial-poisson"],
+      "linkedProblems": ["q-p2-04", "q-p2-08"],
+      "tone": "understated"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-p2-misapplied-approximation",
+      "name": "Misapplied approximation: Binomial → Poisson when λ is not small",
+      "scenario": "A scheduler models the number of delayed services among 20 trips with a 50% delay rate using Poisson(10) \"because Poisson is the counting distribution\". Exact Binomial(20, 0.5) gives P(at most 5 delayed) = 0.0207; Poisson(10) gives 0.0671 — a 224% overestimate that would materially change a staffing or buffer decision. The Poisson approximation is a rare-event limit ($p \\to 0$ with $\\lambda = np$ fixed), not a large-$n$ convenience.",
+      "parameters": [
+        { "name": "trials n", "value": 20, "unit": "services", "marking": "illustrative modeling parameter" },
+        { "name": "delay probability p", "value": 0.5, "unit": "probability", "marking": "illustrative modeling parameter" }
+      ],
+      "labId": "lab-p2-binomial-poisson",
+      "derivation": "The honest comparison uses tail probabilities, not means. Binomial$(20, 0.5)$: $P(X \\leq 5) = \\sum_{k=0}^{5} \\binom{20}{k} 0.5^{20} = 21700/1048576 = 0.020695$ — a symmetric distribution whose lower tail is thin. Poisson$(10)$: $P(X \\leq 5) = e^{-10}\\sum_{k=0}^{5} 10^k/k! = 0.067086$ — a right-skewed distribution with a fat lower tail relative to the symmetric binomial. Relative error $= (0.067086 - 0.020695)/0.020695 = 2.24$ ($224\\%$). Contrast the legitimate use: Binomial$(200, 0.01)$ vs Poisson$(2)$ gives $0.404646$ vs $0.406006$, a $0.34\\%$ error — $n$ large, $p$ small, $\\lambda$ moderate. The diagnostic is the skewness the approximation erases, not the sample size.",
+      "selfcheck": {
+        "question": "Binomial(20, 0.5): is Poisson(10) an over- or underestimate of P(X ≤ 5), and why does the direction make sense?",
+        "answer": "Overestimate: the Poisson(10) lower tail is fatter than the symmetric binomial's (skewness moves mass right, thinning the exact left tail less than Poisson's asymmetric one).",
+        "hint": "Compare the shapes at the left tail: symmetric binomial vs right-skewed Poisson."
+      },
+      "links": ["p2-poisson", "p2-bernoulli-binomial"]
+    },
+    {
+      "id": "trap-p2-memorylessness",
+      "name": "Geometric memorylessness misuse (\"success is due\")",
+      "scenario": "After five failed attempts at an assessment, a learner concludes the next attempt must be likelier to succeed \"because the law of averages is owed\". Under the geometric model with constant per-attempt probability, the conditional success probability is exactly $p$ for every $k$ — the hazard is flat, and five failures carry zero information about attempt six. The opposite error is equally real: applying memorylessness to processes that demonstrably learn (hazards rising) or fatigue (hazards falling), where it understates or overstates risk.",
+      "parameters": [
+        { "name": "pass probability per attempt", "value": 0.55, "unit": "probability", "marking": "illustrative modeling parameter" }
+      ],
+      "labId": "lab-p2-geometric-memoryless",
+      "derivation": "Memorylessness, derived: for $X \\sim \\text{Geometric}(p)$, $P(X > k) = q^k$ with $q = 1 - p$. Hence $P(X > s + k \\mid X > s) = P(X > s+k)/P(X > s) = q^{s+k}/q^s = q^k = P(X > k)$ — the clock resets. With $p = 0.55$: $P(X>5 \\mid X>2) = q^3 = 0.091125$, which equals $P(X > 3)$ exactly, and the simulation (200,000 learners, seed 20260202) gives 0.08907 — within Monte-Carlo noise. Meanwhile the estimated hazard sequence $0.5497, 0.5510, 0.5524, 0.5550$ is flat at 0.55 to within noise: no \"due\" force. The empirical check is the point: a flat estimated hazard supports the model; a trended one rejects it, and then negative-binomial-with-learning or discrete-hazard models take over.",
+      "selfcheck": {
+        "question": "Under Geometric(0.55), what is P(attempt 6 succeeds | 5 failures so far)?",
+        "answer": "0.55 — memorylessness makes it equal p for every k",
+        "hint": "Memorylessness: the conditional probability is p, regardless of k."
+      },
+      "links": ["p2-geometric-negbin"]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-p2-binomial-poisson",
+      "title": "Binomial vs Poisson: a 224% tail error and a 0.34% one",
+      "packages": ["numpy"],
+      "seedPolicy": "exact computations; numpy.random.default_rng(20260201) for the empirical check only",
+      "sampleSize": 100000,
+      "estimator": "P(X ≤ 5) exact binomial vs Poisson(λ) with λ = np; relative error",
+      "observe": "Bad case Binomial(20, 0.5): relative error +224%. Good case Binomial(200, 0.01): +0.34%. As p shrinks (n grows at fixed λ) the error collapses — the approximation is about rarity, not size.",
+      "codePath": "labs/lab-p2-binomial-poisson.py",
+      "expectedOutput": "(a) Binomial(n=20, p=0.5), λ=10:\n    exact   P(X≤5) = 0.020695\n    Poisson P(X≤5) = 0.067086\n    relative error = +224.2%  (Poisson is 3.24× the exact value)\n(b) Binomial(n=200, p=0.01), λ=2:\n    exact   P(X≤1) = 0.404646\n    Poisson P(X≤1) = 0.406006\n    relative error = +0.34%\n    simulation (seed 20260201, 100000 draws): P(X≤5) = 0.020690",
+      "trap": true
+    },
+    {
+      "id": "lab-p2-geometric-memoryless",
+      "title": "Memorylessness, tested not assumed",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260202); fixed",
+      "sampleSize": 200000,
+      "estimator": "P(X > 5 | X > 2) direct estimate vs q³; per-attempt hazard P(X = k+1 | X > k)",
+      "observe": "The conditional tail estimate lands on q³ = 0.0911, and the four hazard estimates all sit at 0.55 — flat. Any trend in the estimated hazard is the empirical signature that memorylessness is the wrong assumption.",
+      "codePath": "labs/lab-p2-geometric-memoryless.py",
+      "expectedOutput": "simulated 200000 learners (seed 20260202), p = 0.55\nP(X > 2) = 0.202500   P(X > 5) = 0.018452\nP(X > 5 | X > 2) est = 0.08907   analytic q^3 = 0.09112  (memorylessness)\nper-attempt hazard P(pass on attempt k | failed k-1): 0.5497, 0.5510, 0.5524, 0.5550\nE[attempts] = 1.8182   P(within 3 attempts) = 0.9089",
+      "trap": true
+    }
+  ],
+  "bankRef": "bank/phase-02.problems.json"
+}

@@ -1,0 +1,345 @@
+{
+  "id": "phase-06",
+  "number": 6,
+  "title": "Optional / Applied Extensions",
+  "subtitle": "Markov chains, Poisson processes, branching processes, Monte Carlo simulation, and introductory Bayesian updating.",
+  "prereqs": ["linear.algebra"],
+  "prereqNote": "The Markov-chain topic needs linear algebra at the level of matrix products and eigenvectors; every other topic in Phase 6 is self-contained on Phases 1–5. Phase 6 is optional in the strict sense: Phases 1–5 are a complete course, and this phase re-uses them to model systems that change over time and quantities that must be simulated rather than solved.",
+  "estMinutes": 180,
+  "summary": "The extension phase assembles the course into system models. Markov chains give random systems a memory of exactly one step and a long-run equilibrium you can compute. Poisson processes make the Phase 2 counting law run in time, with thinning and superposition as the two levers. Branching processes decide survival with one fixed-point equation. Monte Carlo closes the loop: when no closed form exists — like the five-stage lead time — simulation prices the tail, provided the seed discipline is honest, which is exactly what the phase's trap lab trains and what the await-widget demonstrates in JavaScript.",
+  "topics": [
+    {
+      "id": "p6-markov-chains",
+      "title": "Markov chains and their equilibrium",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "A **Markov chain** models a system that hops among states with probabilities depending only on the current state — one step of memory. The model is a transition matrix $P$ with $P_{ij} = P(X_{t+1} = j \\mid X_t = i)$, rows summing to 1. Two structural properties decide everything long-run: **irreducibility** (every state reachable from every state) and **aperiodicity** (no fixed cycle). Together they guarantee a unique **stationary distribution** $\\pi$ — the equilibrium the chain settles into regardless of where it starts — and the long-run fraction of time in each state equals $\\pi$."
+        },
+        {
+          "kind": "definition",
+          "rigor": "calculus",
+          "title": "Stationary distribution and its computation",
+          "md": "$\\pi$ is stationary when $\\pi = \\pi P$ with $\\sum_i \\pi_i = 1$, $\\pi_i \\geq 0$ — a left eigenvector of $P$ for eigenvalue 1, normalized. Computation is stability itself: power iteration (multiply any initial row vector by $P$ repeatedly; it converges to $\\pi$ for irreducible aperiodic $P$), or the eigen-decomposition of $P^\\top$. A useful special case: if $P$ is **doubly stochastic** (columns also sum to 1), the uniform distribution is stationary — a one-line proof (each column of $P^\\top$ sums to 1, so the all-ones vector is an eigenvector) and a permanent sanity check. The lab verifies all three routes agree to simulation precision."
+        },
+        {
+          "kind": "image",
+          "rigor": "applied",
+          "src": "assets/diagrams/markov-graph.svg",
+          "alt": "Transition graph of a three-state service-window model: Normal, Busy, Backlogged, with labeled transition probabilities and stationary distribution 0.567, 0.254, 0.179",
+          "caption": "The asymmetric service-window chain of the lab: transition probabilities on the arrows, stationary distribution under each state. Time spent in Backlogged is 17.9% — a planning number, not an anecdote."
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p6-markov-stationary"
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Reading an equilibrium as an operations number",
+          "md": "The lab's asymmetric chain: from Normal the window is Normal again with 0.85, Busy with 0.10, Backlogged with 0.05; from Backlogged it recovers to Normal only with 0.05 (illustrative modeling parameters). The equilibrium $\\pi = (0.567, 0.254, 0.179)$ says: budget for the window to be in Backlogged nearly one shift in five, whatever the morning looked like. The simulation's long-run fractions $(0.5690, 0.2522, 0.1788)$ match the algebra to three decimals — the ergodic theorem in action, and the same convergence the LLN gave iid draws, now for dependent ones."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Why the Markov property is a σ-algebra statement",
+          "md": "Precisely: for all $t$, $P(X_{t+1} \\in A \\mid \\sigma(X_0, \\ldots, X_t)) = P(X_{t+1} \\in A \\mid \\sigma(X_t))$ — the future is conditionally independent of the whole past given the present, as $\\sigma$-algebras (Phase 1's independence formalism returns). The ergodic theorem for chains (unique $\\pi$ + irreducibility + aperiodicity ⇒ time averages converge to $\\pi$-expectations a.s.) is the SLLN's dependent-sibling; the proofcore is again Borel–Cantelli plus a contraction inequality on the Dobrushin coefficient. None of the applied track needs this; the point is that \"only the present matters\" is a statement you now know how to write down."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "A transition matrix has every row and every column summing to 1. What is its stationary distribution, and why?",
+          "answer": "Uniform (1/n, ..., 1/n): each column sums to 1, so the all-ones vector is a left eigenvector — the doubly-stochastic argument.",
+          "hint": "Check what πP means when π is uniform."
+        }
+      ]
+    },
+    {
+      "id": "p6-poisson-processes",
+      "title": "Poisson processes: counting in time",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "A **Poisson process** with rate $\\lambda$ is the Phase 2 Poisson law made temporal: arrivals occur one at a time, independently, at constant rate, so counts in disjoint windows are independent Poissons with means $\\lambda \\times$ (window length), and inter-arrival times are iid $\\text{Exp}(\\lambda)$ — Phase 3's memorylessness running as a process. The two structural levers: **superposition** (merge independent streams: rates add, the merged process is Poisson$\\,(\\lambda_1 + \\lambda_2)$) and **thinning** (split a stream by coin flips with probability $p$: each side is Poisson$\\,(\\lambda p)$, Poisson$\\,(\\lambda(1-p))$, and the two sides are **independent**) — the lab demonstrates the manufactured independence empirically."
+        },
+        {
+          "kind": "definition",
+          "rigor": "calculus",
+          "title": "Definition and the waiting-time structure",
+          "md": "$\\{N(t)\\}_{t \\geq 0}$ is a Poisson process with rate $\\lambda$ when: (i) $N(0) = 0$; (ii) counts over disjoint intervals are independent; (iii) $N(t + s) - N(s) \\sim \\text{Poisson}(\\lambda t)$ for all $s, t \\geq 0$. Consequences: $E[N(t)] = \\lambda t$; the time to the $k$-th arrival is $\\text{Gamma}(k, \\lambda)$ (the Erlang argument of Phase 3, now with a process meaning); and given $N(t) = n$, the $n$ arrival times are distributed as the order statistics of $n$ uniforms on $(0, t]$ — Phase 3's Beta identity, again, wearing a process costume. Memorylessness of the exponential gap is what makes \"the next bus\" analyses independent of how long you have already waited."
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p6-poisson-thinning"
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Two streams, one counter",
+          "md": "A service counter takes walk-ins at 3/hour and referrals at 5/hour, independent (illustrative modeling parameters). Merged: Poisson(8)/hour — so the 30-minute busy question $P(> 5 \\text{ arrivals in 30 min})$ reads $\\text{Poisson}(4)$: 0.2149. Splitting the merged stream at $p = 3/8$ recovers the original streams — the lab shows each side has variance ≈ its mean (the Poisson signature) and corr ≈ 0.0009, i.e. thinning **creates** independence from one shared count. Operations read: pooling two streams into one queue is safe (Poisson additivity); staffing per-stream requires the thinning probabilities, not intuition."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "Independent streams at 3/hour and 5/hour merge. What is P(exactly 2 arrivals in a 15-minute window)?",
+          "answer": "0.270",
+          "hint": "Poisson(2) over 15 min: e⁻²·2²/2! = 2e⁻² = 0.2707."
+        }
+      ]
+    },
+    {
+      "id": "p6-branching",
+      "title": "Branching processes: survival in one equation",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "A **Galton–Watson branching process** models generations: each individual in generation $t$ produces a random number of offspring in generation $t+1$, independently, from one offspring distribution. One question dominates: does the line die out? The answer is a single fixed-point equation. Let $G(s) = \\sum_k p_k s^k$ be the offspring generating function and $m = G'(1)$ the mean offspring count. The extinction probability $q$ is the **smallest root** of\n$$q = G(q)$$\nand the verdict is driven entirely by $m$: if $m \\leq 1$, $q = 1$ (extinction is certain); if $m > 1$, $q < 1$ and survival has genuine probability $1 - q$."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "The fixed point, worked for P(0)=0.4, P(1)=0.3, P(2)=0.3",
+          "md": "Here $G(s) = 0.4 + 0.3 s + 0.3 s^2$ and $m = 0.3 + 2 \\times 0.3 = 0.9 < 1$ — subcritical. Solving $q = 0.4 + 0.3q + 0.3q^2$: rearranged $0.3q^2 - 0.7q + 0.4 = 0$, with discriminant $0.49 - 0.48 = 0.01$ and roots $q = \\frac{0.7 \\pm 0.1}{0.6}$, i.e. $q = 1$ and $q = 4/3$. Only roots in $[0, 1]$ are admissible, so $q = 1$: **extinction is certain**, exactly as $m < 1$ promises. The fixed-point iteration $q_{n+1} = G(q_n)$ started from $q_0 = 0$ climbs monotonically to 1, never settling at $4/3$ — the iteration finds the smallest admissible root by construction, which is why the theorem is phrased that way. The meaning of the roots flips at the phase transition $m = 1$: for $P(0)=0.4, P(1)=0.1, P(2)=0.5$ ($m = 1.1$, supercritical) the same procedure gives $0.5q^2 - 0.9q + 0.4 = 0$ with roots $1$ and $0.8$, and now the smallest root $q = 0.8$ is the **extinction** probability — survival has genuine probability $1 - q = 0.2$. Same algebra, opposite meaning on the two sides of $m = 1$: the classic exam trap for this topic, and the lab demonstrates both readings with 20,000 simulated family trees each."
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p6-branching"
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "Offspring law P(0)=0.2, P(1)=0.5, P(2)=0.3. Is extinction certain? What is the mean offspring count?",
+          "answer": "Not certain (m = 1.1 > 1); mean 1.1",
+          "hint": "m = 0.5 + 2×0.3 = 1.1; supercritical ⇒ q < 1."
+        }
+      ]
+    },
+    {
+      "id": "p6-monte-carlo",
+      "title": "Monte Carlo: pricing what has no formula",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Monte Carlo is the LLN put to work: estimate $\\theta = E[f(X)]$ by $\\hat{\\theta} = \\frac{1}{N}\\sum_{i=1}^N f(X_i)$ with iid draws, and quantify your own error with the CLT: the standard error is $\\sigma_f / \\sqrt{N}$, estimated from the same sample. The contract has three clauses — declare the **seed policy** (reproducibility), the **sample size** (precision is $1/\\sqrt{N}$: halving the error quadruples the work), and the **estimator** (what random variable is being averaged). The port lead-time study is the running example: five stages, mixed discrete and continuous, no closed form — simulation is not a compromise there, it is the correct tool."
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "Standard error and its honest use",
+          "md": "$$\\hat{\\theta} \\;\\pm\\; 1.96 \\cdot \\frac{\\hat{\\sigma}_f}{\\sqrt{N}} \\qquad \\text{(95% CI, large N)}$$\nFor a probability estimate ($f = \\mathbf{1}\\{S > 10\\}$), $\\sigma_f^2 = p(1-p)$, giving half-width $1.96\\sqrt{p(1-p)/N}$. The lead-time lab: $p = 0.15052$, $N = 200{,}000$ → half-width 0.00157. Publishing an estimate without its standard error is the simulation equivalent of quoting a mean without a variance — the Phase 5 machinery is not optional here."
+        },
+        {
+          "kind": "trap",
+          "rigor": "applied",
+          "trapId": "trap-p6-simulation-bugs"
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p6-monte-carlo-leadtime"
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "A probability estimate p ≈ 0.15 uses N = 200,000 draws. What is the 95% CI half-width, to four decimals?",
+          "answer": "0.0016",
+          "hint": "1.96·√(0.15×0.85/200000) = 1.96·√(6.375e-7)."
+        }
+      ]
+    },
+    {
+      "id": "p6-bayes-updating",
+      "title": "Bayesian updating: conjugacy as a workflow",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Bayesian updating makes Phase 1's Bayes theorem recursive: today's posterior is tomorrow's prior. For a proportion $p$ with data \"$y$ successes in $n$ trials\", the **Beta–Binomial conjugate pair** makes the algebra trivial: start with prior $\\text{Beta}(\\alpha, \\beta)$, observe the data, and the posterior is $\\text{Beta}(\\alpha + y, \\;\\beta + n - y)$ — update by **adding counts**. Conjugacy's practical gift is sequential coherence: updating one observation at a time or in one batch gives the identical posterior (the lab verifies this identity numerically), which is exactly the property a running dashboard needs."
+        },
+        {
+          "kind": "story",
+          "rigor": "applied",
+          "storyId": "story-p6-screening-update"
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Why the update is just addition",
+          "md": "The Beta$(\\alpha, \\beta)$ density is proportional to $p^{\\alpha - 1} (1 - p)^{\\beta - 1}$; the Binomial likelihood of $y$ successes in $n$ trials is $\\binom{n}{y} p^{y} (1-p)^{n-y}$. Bayes multiplies them:\n$$\\text{posterior} \\;\\propto\\; p^{\\alpha + y - 1} (1 - p)^{\\beta + n - y - 1}$$\n— recognized as $\\text{Beta}(\\alpha + y, \\beta + n - y)$: same family, shifted parameters, the $\\binom{n}{y}$ absorbed into the normalizing constant. The posterior mean $\\frac{\\alpha + y}{\\alpha + \\beta + n}$ blends prior and data **linearly in counts** — the prior acts as $\\alpha + \\beta$ pseudo-observations. For the screening dashboard: prior Beta(2, 98) (2% positive rate, 100 pseudo-observations), data 9/30 → posterior Beta(11, 119), mean $11/130 = 0.0846$, SD 0.0243 — the data's 30 observations moved the mean 4.2× away from the prior, and the posterior predictive for \"≥ 4 positives in the next 10\" prices at 0.0098, a number no single-point estimate would have produced."
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p6-bayes-updating"
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "Prior Beta(2, 98); you observe 9 positives in 30 tests. What is the posterior mean, to four decimals?",
+          "answer": "0.0846",
+          "hint": "(2+9)/(2+98+30) = 11/130."
+        }
+      ]
+    },
+    {
+      "id": "p6-simulation-discipline",
+      "title": "Simulation discipline: the bug gallery",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Simulations fail quietly: they return numbers, and numbers do not look broken. Three bug classes account for most of it. **Shared RNG state**: two estimators fed from one stream are silently coupled — refactoring the call order changes every result with the same seed. **Non-reproducible seeds**: seeding each replication with the same constant makes all replications identical (variance 0, standard error meaningless); seeding from the clock makes results irreproducible. **Async scheduling**: `await` inside a loop serializes independent work, and concurrent workers sharing one stream consume draws in completion order — same seed, different data. The trap lab trains all three in Python; the JS widget demonstrates the async class in the browser, with timelines."
+        },
+        {
+          "kind": "trap",
+          "rigor": "applied",
+          "trapId": "trap-p6-simulation-bugs"
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p6-await-widget"
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "The seed-discipline contract",
+          "md": "The portal-wide convention, enforced by every lab's `seedPolicy` metadata:\n1. One **master seed**, recorded in the lab header (e.g. 20260604).\n2. Independent quantities get **independent child streams** — `numpy.random.SeedSequence(master).spawn(k)` or `default_rng(master ^ (i+1))` per worker.\n3. Replications are spawned, **never re-seeded identically**, never clock-seeded.\n4. The runner runs each lab in a **fresh namespace** (fresh globals) so one lab's state cannot leak into another.\nA simulation is an experiment; seeds are its lab notebook."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "A Monte Carlo loop re-creates its RNG with the same constant seed on every iteration. What single statistic reveals the bug instantly, and what is its value?",
+          "answer": "The across-replication standard deviation: it is exactly 0.",
+          "hint": "All replications draw identical samples."
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-p6-screening-update",
+      "title": "The dashboard that learns each month",
+      "theme": "clinic.screening",
+      "setting": "A screening programme tracks the share of tests coming back positive, updating a small dashboard monthly as new test batches arrive.",
+      "narrative": "Start the quarter with prior Beta(2, 98) — a 2% positive rate with the weight of 100 pseudo-observations (illustrative modeling parameters). The month's sample: 9 positives in 30 tests. The conjugate update adds counts: posterior Beta(11, 119), mean 0.0846, SD 0.0243 — a credible band of roughly [0.05, 0.13], far above both the prior mean and below the naive 9/30 = 0.30 point estimate, which ignores the prior and its own sampling noise. Next month's data continues from Beta(11, 119): updating one test at a time or in one batch yields the same posterior, so the dashboard never has to remember its arithmetic order. The operational value is the posterior **predictive**: P(≥ 4 positives in the next 10) = 0.0098 — a planning number for follow-up capacity that no raw proportion provides. Every parameter here is illustrative; the workflow (prior → batch update → predictive) is the transferable part.",
+      "parameters": [
+        { "name": "prior", "value": "Beta(2, 98)", "unit": "mean 2%", "marking": "illustrative modeling parameter" },
+        { "name": "monthly data", "value": "9 of 30", "unit": "positives", "marking": "illustrative modeling parameter" },
+        { "name": "posterior mean", "value": 0.0846, "unit": "= 11/130", "marking": "illustrative modeling parameter" }
+      ],
+      "linkedTopics": ["p6-bayes-updating"],
+      "linkedLabs": ["lab-p6-bayes-updating"],
+      "linkedProblems": ["q-p6-07", "q-p6-09"],
+      "tone": "understated"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-p6-simulation-bugs",
+      "name": "Simulation bugs: shared streams, dead seeds, serialized awaits",
+      "scenario": "A colleague's Monte Carlo \"works\" — it returns numbers — but three bugs hide inside: (1) two estimators draw from ONE numpy stream, so refactoring the call order changes every output with the same seed; (2) the replication loop re-creates its RNG with the same constant seed, so all replications are identical and the standard error is zero — invisible precision; (3) in the browser dashboard, the fetch loop `await`s each request, serializing independent calls, and its workers share one random stream consumed in completion order — same seed, different data depending on scheduling.",
+      "parameters": [
+        { "name": "master seed", "value": 20260604, "unit": "integer", "note": "recorded, never clock-derived", "marking": "illustrative modeling parameter" },
+        { "name": "replications", "value": 20000, "unit": "draws of 50", "marking": "illustrative modeling parameter" }
+      ],
+      "labId": "lab-p6-simulation-bugs",
+      "derivation": "The corrective derivation is the seed-discipline contract, applied. (1) A single stream $S$ consumed in order means estimator A's draws are $S_1..S_m$ and B's are $S_{m+1}..S_{m+k}$ — the pairing is an artifact of code order. The lab's numbers: shared stream gives means $(1.000564, 1.000223)$; split via `SeedSequence(20260604).spawn(2)` gives $(1.000092, 0.998569)$ — different data, same master seed, and only the split version is refactor-stable. (2) Re-seeding each replication identically produces identical samples: the lab's buggy loop shows across-replication SD $= 0.000000$ while the spawn-fixed version shows SD $= 0.138599$ — the honest Monte-Carlo variability, and the zero is the signature. (3) Async scheduling: the JS widget's timeline shows `await`-in-a-loop blocking worker 1 entirely (serialization), and `Promise.all` with a shared stream interleaving draws in completion order — while independent per-worker streams give reproducible draws regardless of scheduling. Corrective rules: spawn children from one recorded master seed; never share a stream across independent quantities; never re-seed inside a replication loop; make async workers own their streams.",
+      "selfcheck": {
+        "question": "Which single diagnostic catches bug (2) without reading any code, and what does it print?",
+        "answer": "The across-replication standard deviation: exactly 0 — identical replications.",
+        "hint": "What is the across-replication SD when every replication draws the same samples?"
+      },
+      "links": ["p6-monte-carlo", "p6-simulation-discipline"]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-p6-markov-stationary",
+      "title": "Three routes to one equilibrium",
+      "packages": ["numpy"],
+      "seedPolicy": "deterministic linear algebra; numpy.random.default_rng(20260601) for the trajectory check",
+      "sampleSize": "500000-step trajectory",
+      "estimator": "stationary π by power iteration, by eigendecomposition, and by simulated long-run fractions",
+      "observe": "All three agree: P2's π = (0.5672, 0.2537, 0.1791), simulation within ±0.002. The doubly-stochastic P1 returns exactly (1/3, 1/3, 1/3) — use it as a sanity check whenever you build a chain.",
+      "codePath": "labs/lab-p6-markov-stationary.py",
+      "expectedOutput": "P1 (rows and columns each sum to 1 — doubly stochastic):\n  power iteration π = [0.333333 0.333333 0.333333]  (exact uniform (1/3, 1/3, 1/3))\n  check π P1 = [0.333333 0.333333 0.333333]\nP2 (asymmetric):\n  power iteration π = [0.567164 0.253731 0.179104]\n  eigen method   π = [0.567164 0.253731 0.179104]\n  simulated (500000 steps, seed 20260601) = [0.568972 0.252226 0.178802]\n  residual ||π P2 − π|| = 0.00e+00"
+    },
+    {
+      "id": "lab-p6-poisson-thinning",
+      "title": "Thinning manufactures independence",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260602); fixed",
+      "sampleSize": 200000,
+      "estimator": "mean/variance of each thinned stream vs λ; corr(N1, N2) vs 0",
+      "observe": "Both streams show variance ≈ mean (Poisson signature) and corr ≈ 0 despite coming from one shared count — thinning creates independence. Merging is the same fact read backwards: rates add.",
+      "codePath": "labs/lab-p6-poisson-thinning.py",
+      "expectedOutput": "combined stream Poisson(8/h) thinned with p = 0.375\nstream 1 (walk-ins):  mean = 3.0012 (theory 3), variance = 3.0092 (theory 3)\nstream 2 (referrals): mean = 5.0053 (theory 5), variance = 5.0259 (theory 5)\ncorr(N1, N2) = +0.0009  (theory 0 — the streams are independent)\nP(>5 arrivals in 30 min) for the combined stream ~ Poisson(4): 0.2149"
+    },
+    {
+      "id": "lab-p6-branching",
+      "title": "Extinction: simulation meets the fixed point",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260603); fixed",
+      "sampleSize": 20000,
+      "estimator": "non-extinction fraction after 400 generations vs the smallest fixed point of q = G(q)",
+      "observe": "Survival ≈ 0.0000 for the subcritical law (m = 0.9): extinction is certain, q = 1 is the only admissible root (the other is 4/3, outside [0,1]). Crossing m = 1 flips the meaning: for m = 1.1 the smallest root q = 0.8 becomes the extinction probability and survival = 0.2 — the phase transition is the lesson.",
+      "codePath": "labs/lab-p6-branching.py",
+      "expectedOutput": "offspring law P(0)=0.4, P(1)=0.3, P(2)=0.3 → mean m = 0.900 (subcritical)\nfixed-point iteration from 0 → q = 1.000000 (roots of 0.3q²−0.7q+0.4: 1 and 4/3; admissible root = 1)\n→ extinction probability = 1.0000: extinction CERTAIN since m < 1\nsimulated 20000 trees (seed 20260603): non-extinction fraction = 0.00000\ncontrast (supercritical): P(0)=0.4, P(1)=0.1, P(2)=0.5 → m = 1.100 > 1\n  same fixed-point iteration → q = 0.800000: extinction prob 0.8000, survival prob 0.2000"
+    },
+    {
+      "id": "lab-p6-monte-carlo-leadtime",
+      "title": "Five-stage lead time: the tail, priced",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260604); fixed; stage streams independent",
+      "sampleSize": 200000,
+      "estimator": "P(S > 10) with 95% CI half-width 1.96·√(p(1−p)/N); E[S]; P90/P99",
+      "observe": "P(S > 10) = 0.15052 ± 0.00157: a 10-day promise fails one shipment in seven despite E[S] = 8.5 — the tail lives in the convolution's widening, and the CI states its own precision (1/√N law: 4× the draws halves it).",
+      "codePath": "labs/lab-p6-monte-carlo-leadtime.py",
+      "expectedOutput": "simulated 200000 five-stage shipments (seed 20260604)\nE[S]        = 8.4972 days (sum of stage means = 8.50)\nP(S > 10 d) = 0.15052 ± 0.00157 (95% CI half-width, normal approx)\nP90(S)      = 10.396 days   P99(S) = 12.252 days"
+    },
+    {
+      "id": "lab-p6-bayes-updating",
+      "title": "Beta–Binomial: the update that adds counts",
+      "packages": ["numpy"],
+      "seedPolicy": "conjugate computation is exact; numpy.random.default_rng(20260605) for the posterior-draw check",
+      "sampleSize": 100000,
+      "estimator": "posterior mean 11/130 vs MC mean; sequential-vs-batch update identity; grid-integral posterior predictive",
+      "observe": "Prior mean 0.02 → posterior 0.0846 after 9/30; the one-at-a-time update equals the batch update (conjugacy), and the predictive P(≥4 of 10) = 0.0098 shows what interval estimates buy over point estimates.",
+      "codePath": "labs/lab-p6-bayes-updating.py",
+      "expectedOutput": "prior Beta(2, 98): mean = 0.0200\ndata: 9 positives in 30 tests\nposterior Beta(11, 119): mean = 0.084615 = 11/130, sd = 0.024316\nMC posterior mean (seed 20260605) = 0.084741\nsequential (one-at-a-time) update = Beta(11, 119) — identical to the batch update\nposterior predictive P(≥4 positives in next 10) = 0.00975"
+    },
+    {
+      "id": "lab-p6-simulation-bugs",
+      "title": "Seed discipline: three bugs, three tells",
+      "packages": ["numpy"],
+      "seedPolicy": "master seed 20260604 via SeedSequence().spawn; fixed; the buggy variants deliberately shown alongside",
+      "sampleSize": "20000 replications × 50 draws (plus 200-replication demos)",
+      "estimator": "stream means under shared vs split seeds; across-replication SD under same-seed vs spawned seeds",
+      "observe": "Shared vs split streams give different means with the same master seed; the same-seed loop shows across-replication SD exactly 0.000000; the spawned fix restores SD 0.138599. Each bug has a one-number tell.",
+      "codePath": "labs/lab-p6-simulation-bugs.py",
+      "expectedOutput": "(1) shared stream: mean_A = 1.000564, mean_B = 1.000223\n    split streams: mean_A = 1.000092, mean_B = 0.998569\n    → the pairs differ (same master seed, different samples): call order is part of the state.\n(2) same seed inside the loop: mean = 0.852319, std = 0.000000\n    → std ≈ 0: every 'replication' is identical; the SE is a lie.\n    fixed with SeedSequence().spawn: mean = 0.999007, std = 0.138599",
+      "trap": true
+    },
+    {
+      "id": "lab-p6-await-widget",
+      "title": "await in a loop vs independent streams (JS widget)",
+      "packages": [],
+      "widget": "await-demo",
+      "seedPolicy": "LCG seed 42, deterministic across platforms; the shared stream is deliberately shared to demonstrate the bug",
+      "sampleSize": "2 workers × 1 draw per mode",
+      "estimator": "draw values and consumption timeline per mode",
+      "observe": "Sequential mode serializes (worker 1 blocked); concurrent mode interleaves draws from ONE stream in completion order — same seed, different data; the fixed mode gives each worker its own seed-42 stream. Refactor-sensitivity is the bug.",
+      "codePath": "labs/lab-p6-await-widget.js",
+      "expectedOutput": "await inside a loop — timeline:\nworker 0 drew 0.013972 (worker 1 was blocked the whole time)\nworker 1 drew 0.508078\n=> serialized: total wall time ≈ 2 × step.\nPromise.all with one shared RNG — timeline:\nworker 0 drew 0.013972 / worker 1 drew 0.508078 (completion order decides)\n=> reorder steps and the sample set changes with the same seed.\nindependent per-worker streams (fix):\nworker 0 drew 0.013972 (own stream, seed 42)\nworker 1 drew 0.013972 (own stream, seed 42)"
+    }
+  ],
+  "bankRef": "bank/phase-06.problems.json"
+}

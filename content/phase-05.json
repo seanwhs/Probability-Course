@@ -1,0 +1,269 @@
+{
+  "id": "phase-05",
+  "number": 5,
+  "title": "Limit Theorems & Approximation",
+  "subtitle": "Markov and Chebyshev inequalities, weak and strong laws of large numbers, the Central Limit Theorem, and the delta method.",
+  "prereqs": ["mgf"],
+  "prereqNote": "Phase 5 assumes the Phase 3 MGF toolkit and Phase 4 joint machinery. The characteristic-function argument for the CLT is given at calculus level with the measure-theoretic conditions (dominated convergence, uniqueness of characteristic functions) stated in measure mode.",
+  "estMinutes": 170,
+  "summary": "Limits are where probability pays for its precision: averages of many independent draws shed their parents' idiosyncrasies and obey two universal laws. The law of large numbers says averages converge — by dilution, not by compensation, which is exactly why the gambler's fallacy is a fallacy. The Central Limit Theorem says the fluctuations around that limit are Gaussian — a statement about the CENTER that becomes a lie in the tails, where this phase's trap lab lives. The inequalities (Markov, Chebyshev) are the honest, conservative tools that work everywhere the CLT does not.",
+  "topics": [
+    {
+      "id": "p5-inequalities",
+      "title": "Markov and Chebyshev inequalities",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Inequalities are guarantees: they bound a tail probability using only moments you trust, with no distributional assumptions. **Markov**: a non-negative variable with mean $\\mu$ can exceed $a$ with probability at most $\\mu/a$ — crude, but bulletproof. **Chebyshev** applies Markov to the squared deviation and adds what Markov lacks — two-sided, scale-aware: $P(|X - \\mu| \\geq k\\sigma) \\leq 1/k^2$. Neither tries to be accurate; both promise to never lie. When a deadline decision must be made from a mean and a variance alone, these are the only defensible numbers."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Both proofs, in full",
+          "md": "**Markov**. Let $X \\geq 0$, $a > 0$. Then $a\\,\\mathbf{1}\\{X \\geq a\\} \\leq X$ pointwise (where the indicator fires, the left side is $a \\leq X$; otherwise it is 0). Take expectations: $a\\,P(X \\geq a) \\leq E[X]$, so $P(X \\geq a) \\leq E[X]/a$.\n**Chebyshev**. Let $Y = (X - \\mu)^2 \\geq 0$ and apply Markov with threshold $a^2$: $P(|X - \\mu| \\geq a) = P(Y \\geq a^2) \\leq E[Y]/a^2 = \\mathrm{Var}(X)/a^2$. With $a = k\\sigma$: $P(|X - \\mu| \\geq k\\sigma) \\leq 1/k^2$. Both proofs used only non-negativity, monotonicity of expectation, and the definition of variance — no independence, no shape. That is exactly why they are loose: shape information is the price of accuracy, which the CLT later pays."
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p5-chebyshev-transit"
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Bounds vs exact values, side by side",
+          "md": "For $X \\sim \\text{Poisson}(10)$: Markov gives $P(X \\geq 20) \\leq 10/20 = 0.5$ while the exact value is 0.003454; Chebyshev gives $P(|X - 10| \\geq 6) \\leq 10/36 = 0.2778$ while the exact two-sided tail is 0.077993. The bounds are off by factors of ~7–145 — and are still the right tool when all you know is the mean (Markov) or mean and variance (Chebyshev). For the headway study: with $n = 100$ daily averages from Uniform(4,16) ($\\sigma^2 = 12$), Chebyshev certifies $P(|\\bar{X} - 10| > 0.5) \\leq 0.48$ while the truth is 0.1491 — the guarantee is valid, and conservative by design."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "A non-negative random variable has mean 10. By Markov, P(X ≥ 40) is at most what?",
+          "answer": "0.25",
+          "hint": "μ/a = 10/40."
+        }
+      ]
+    },
+    {
+      "id": "p5-lln",
+      "title": "Laws of large numbers",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "The **law of large numbers** is the theorem that makes simulation and sampling legitimate: the average of iid draws converges to the mean. The **weak** law (WLLN) says convergence of probabilities — for every tolerance $\\varepsilon$, $P(|\\bar{X}_n - \\mu| > \\varepsilon) \\to 0$. The **strong** law (SLLN) says convergence of the actual path — $P(\\bar{X}_n \\to \\mu) = 1$; with probability one, every infinite realization eventually stays inside any tube around $\\mu$. The practical distinction matters when you care about a single long run (a monitoring dashboard, a lifetime gambler) rather than one snapshot. Crucially, convergence happens by **dilution**: early fluctuations are not corrected, they are swamped — the longest head-run keeps growing forever while the proportion converges."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "WLLN from Chebyshev in three lines",
+          "md": "For iid $X_i$ with mean $\\mu$ and variance $\\sigma^2 < \\infty$: $E[\\bar{X}_n] = \\mu$ (linearity) and $\\mathrm{Var}(\\bar{X}_n) = \\sigma^2/n$ (independence makes variances add, then the $1/n^2$ normalizes). Chebyshev:\n$$P(|\\bar{X}_n - \\mu| \\geq \\varepsilon) \\leq \\frac{\\sigma^2}{n\\,\\varepsilon^2} \\;\\to\\; 0 \\quad \\text{as } n \\to \\infty$$\nThat is the whole weak law under finite variance. Two notes on scope: the bound's $1/n$ rate is the same one Phase 3's size-bias computations relied on, and the finite-variance assumption can be relaxed — Khinchin's form needs only a finite mean, at the cost of the Chebyshev proof."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Almost sure convergence and the strong law",
+          "md": "The SLLN statement: for iid $X_i$ with $E|X| < \\infty$, $\\bar{X}_n \\to \\mu$ **almost surely** — $P(\\{\\omega : \\bar{X}_n(\\omega) \\to \\mu\\}) = 1$. Modes of convergence form a hierarchy: almost-sure implies in-probability implies in-distribution, with in-$L^2$ sitting alongside (Chebyshev proves $L^2$ convergence here, which implies in-probability). Kolmogorov's classical proof uses the Borel–Cantelli lemmas: $\\sum_n \\mathrm{Var}(\\bar{X}_{n^2}) < \\infty$ along a subsequence, a.s. convergence along it, then bracketing between subsequences. The modern optimal statement is Etemadi's: iid and $E|X| < \\infty$ suffice, no variance condition. A second measure-theoretic honor roll: $\\bar{X}_n \\to \\mu$ a.s. plus $E|X| < \\infty$ also gives $\\bar{X}_n \\to \\mu$ in $L^1$ (SLLN is uniform-integrable), which is why Monte Carlo averages converge both ways — the fact every simulation in this portal quietly leans on."
+        },
+        {
+          "kind": "story",
+          "rigor": "applied",
+          "storyId": "story-p5-transit-variability"
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "iid draws with variance 12. How large must n be so Chebyshev guarantees P(|X̄ − μ| > 0.5) ≤ 0.10?",
+          "answer": "480",
+          "hint": "σ²/(nε²) ≤ 0.10 → n ≥ 12/(0.10 × 0.25) = 480."
+        }
+      ]
+    },
+    {
+      "id": "p5-clt",
+      "title": "The Central Limit Theorem",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "The **Central Limit Theorem** is the reason the bell curve is everywhere: for iid $X_i$ with mean $\\mu$ and finite variance $\\sigma^2$,\n$$\\frac{\\bar{X}_n - \\mu}{\\sigma/\\sqrt{n}} \\;\\xrightarrow{\\;d\\;}\\; N(0, 1)$$\n— the standardized sample mean converges **in distribution** to the standard normal, whatever the parent's shape. Two honest emphases. First, $\\sigma/\\sqrt{n}$ is the fluctuation law: 4× more data halves the SD of the mean (the $\\sqrt{n}$ in every confidence interval). Second, convergence **in distribution** is a statement about the middle of the curve; tail probabilities inherit it last and slowly — the next topic's trap."
+        },
+        {
+          "kind": "image",
+          "rigor": "applied",
+          "src": "assets/diagrams/clt-convergence.svg",
+          "alt": "Animated sequence of histograms of standardized sample means for n = 1, 4, 30, 1000 from a skewed population, morphing toward the standard normal curve",
+          "caption": "The CLT in frames: standardized sample-mean histograms from a right-skewed population at n = 1, 4, 30, 1000. The center locks onto the Gaussian early; the tails are the last to comply — compare with the trap lab's numbers."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "The MGF/CF argument, at calculus level",
+          "md": "Work with sums: $S_n = \\sum_{i=1}^n (X_i - \\mu)/\\sigma$, which has mean 0, variance 1. Independence factors the MGF: $M_{S_n}(t) = \\prod_i M_{Z_i}(t/n)$ where $Z_i = (X_i - \\mu)/\\sigma$ (each standardized draw enters with scale $1/n$). Expand near 0: $M_Z(s) = 1 + 0 \\cdot s + \\frac{\\sigma^2}{2} s^2 \\cdot \\frac{1}{\\sigma^2} + o(s^2) = 1 + s^2/2 + o(s^2)$ — the mean term vanishes by construction. Then\n$$M_{S_n}(t) = \\left( 1 + \\frac{t^2}{2n} + o\\left(\\tfrac{1}{n}\\right) \\right)^n \\;\\to\\; e^{t^2/2} = M_{N(0,1)}(t)$$\n— the compound-interest limit again, now with a quadratic. Where MGFs may not exist (heavy tails), the identical argument runs on characteristic functions $\\varphi(t) = E[e^{itX}]$, which always exist; the two non-trivial steps — passing the limit through the expectation (dominated convergence on the Taylor remainder) and concluding distributional convergence from CF convergence (Lévy continuity) — are precisely the regularity conditions the measure mode names. The finite-variance hypothesis is load-bearing: Cauchy draws never average down (the mean of $n$ Cauchys is Cauchy), a counterexample worth remembering whenever \"averages are normal\" starts sounding like a law of nature."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "How fast? Berry–Esseen and the role of the third moment",
+          "md": "The CLT says nothing about **rate**. The Berry–Esseen theorem does: for iid $X$ with $E|X|^3 < \\infty$, uniformly in $x$,\n$$\\left| P\\left( \\tfrac{\\bar{X}_n - \\mu}{\\sigma/\\sqrt{n}} \\leq x \\right) - \\Phi(x) \\right| \\;\\leq\\; \\frac{C\\, \\rho_3}{\\sigma^3 \\sqrt{n}}$$\nwith $\\rho_3 = E|X - \\mu|^3$ and a universal constant $C$ (best published bound ≈ 0.4748). The message in the denominator: the third absolute moment — skewness's currency — is the convergence tax, and it is paid at rate $1/\\sqrt{n}$. This is the rigorous form of the trap lab's finding: a lognormal parent ($\\rho_3/\\sigma^3 \\approx 6.1$) pays roughly 4× the normal parent's tax ($\\approx 1.6$) at every $n$."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "iid with σ = 4. How many draws so that the sample mean has SD ≤ 0.25?",
+          "answer": "256",
+          "hint": "σ/√n ≤ 0.25 → n ≥ (4/0.25)² = 256."
+        }
+      ]
+    },
+    {
+      "id": "p5-delta-method",
+      "title": "The delta method",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Estimators are functions of averages, and the CLT is about averages — the **delta method** bridges the gap with a first-order Taylor expansion. If $\\sqrt{n}(\\bar{X}_n - \\mu) \\to N(0, \\sigma^2)$ and $g$ is differentiable at $\\mu$ with $g'(\\mu) \\neq 0$, then\n$$\\sqrt{n}\\,( g(\\bar{X}_n) - g(\\mu) ) \\;\\to\\; N(0,\\; \\sigma^2 g'(\\mu)^2)$$\nThe derivative rescales the fluctuation: plug an estimator into a nonlinear transform and the transform inherits Gaussian errors with amplified or shrunk variance $g'(\\mu)^2\\sigma^2/n$. The caveat is the derivative: at $g'(\\mu) = 0$ the first order dies and the second-order term takes over (a chi-square limit instead) — variance-stabilizing transforms are engineered exactly so the derivative term is constant."
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Variance stabilization for Poisson counts",
+          "md": "For $\\bar{X}_n$ averaging $n$ Poisson($\\lambda$) draws: $\\sqrt{n}(\\bar{X}_n - \\lambda) \\to N(0, \\lambda)$ — the limiting variance depends on the unknown $\\lambda$, which is awkward for confidence intervals. Choose $g(x) = \\sqrt{x}$: $g'(x) = 1/(2\\sqrt{x})$, so $\\sigma^2 g'(\\lambda)^2 = \\lambda / (4\\lambda) = 1/4$ — **constant**, independent of $\\lambda$. Hence\n$$2\\sqrt{n}\\left( \\sqrt{\\bar{X}_n} - \\sqrt{\\lambda} \\right) \\to N(0, 1)$$\nSquare-root-transformed Poisson counts have parameter-free Gaussian fluctuations — the classic variance-stabilizing transform. The lab check at $\\lambda = 10$: simulated SD of $\\sqrt{X}$ is 0.5123 against the delta method's 0.5 (the 2.4% gap is the second-order term the first-order expansion ignores — visible, bounded, and shrinking as $\\lambda$ grows)."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Log-mean of a lognormal-ish estimator",
+          "md": "Counts per window are Poisson($\\lambda$) and a report needs the **log** scale: $g(x) = \\ln x$, $g'(x) = 1/x$. For the mean of $n$ counts, $\\sqrt{n}(\\ln \\bar{X}_n - \\ln \\lambda) \\to N(0, 1/\\lambda)$: the log estimator's relative precision is governed by $\\lambda$ in the denominator — better-measured counters give tighter logs, as the derivative story predicts. If the report instead prices $\\bar{X}_n^2$ ($g(x) = x^2$, $g' = 2\\lambda$), fluctuations inflate to $4\\lambda^3/n$ — the delta method told you that without a single new simulation."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "calculus",
+          "question": "By the delta method, what is the approximate SD of √X̄ when X̄ averages n = 100 Poisson(10) draws?",
+          "answer": "0.05",
+          "hint": "SD(√X̄) ≈ √(1/(4n)) = 1/(2√n) = 0.05."
+        }
+      ]
+    },
+    {
+      "id": "p5-approximation-traps",
+      "title": "Where the approximations break",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Every approximation in this portal fails in a characteristic direction, and knowing the direction is cheaper than being surprised by it. The CLT fails **in the tails first** (convergence is slowest exactly where decisions live). The WLLN is misread as **short-run compensation** (it is dilution, not correction). The Poisson approximation fails **when λ is not small** (Phase 2). The geometric's memorylessness fails **when hazards trend** (Phase 2). This topic hosts the two Phase 5 traps as labs; the derivations inside each trap page are the corrective material."
+        },
+        {
+          "kind": "trap",
+          "rigor": "applied",
+          "trapId": "trap-p5-clt-tail"
+        },
+        {
+          "kind": "trap",
+          "rigor": "applied",
+          "trapId": "trap-p5-gamblers"
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "After nine heads in ten flips, a colleague predicts tails \"because the average must correct\". In one sentence, what does the LLN actually guarantee?",
+          "answer": "That the long-run proportion converges by dilution of early outcomes — not that future draws compensate; the tenth flip's probability is untouched.",
+          "hint": "Convergence ≠ compensation; there is no restoring force."
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-p5-transit-variability",
+      "title": "A month of headways: the average settles, the tails do not",
+      "theme": "transit.headway",
+      "setting": "A commuting adult records one waiting time every working morning for a month and wants to know what the month's average says about the corridor.",
+      "narrative": "Treat the 22 morning waits as iid draws from the corridor's wait distribution (mean 5.6 min, SD 3.7 min under the Uniform(4,16) headway model — illustrative modeling parameters). The LLN guarantees the month's average sits near 5.6 minutes; the CLT prices the fluctuation: SD of the monthly average ≈ $3.7/\\sqrt{22} = 0.80$ min, so a 95% interval is roughly 5.6 ± 1.6 minutes. The inequalities certify the same claim without shape assumptions: Chebyshev bounds $P(|\\bar{X} - 5.6| > 1.6) \\leq 13.97/(22 \\times 1.6^2) = 0.25$ — valid, looser, and honest about knowing less. The tails behave differently: the WORST morning wait in a month is an extreme-value quantity the sample mean knows nothing about — the LLN and CLT are statements about averages, and no average ever capped a worst case. All figures are illustrative modeling parameters for a corridor study, not measurements of any actual service.",
+      "parameters": [
+        { "name": "wait distribution", "value": "mean 5.6 min, SD 3.7 min", "unit": "minutes", "note": "derived from Uniform(4,16) headways", "marking": "illustrative modeling parameter" },
+        { "name": "sample size", "value": 22, "unit": "mornings", "marking": "illustrative modeling parameter" },
+        { "name": "SD of monthly mean", "value": 0.80, "unit": "minutes", "note": "σ/√n", "marking": "illustrative modeling parameter" }
+      ],
+      "linkedTopics": ["p5-lln", "p5-clt", "p5-inequalities"],
+      "linkedLabs": ["lab-p5-chebyshev-transit"],
+      "linkedProblems": ["q-p5-02", "q-p5-06"],
+      "tone": "understated"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-p5-clt-tail",
+      "name": "CLT tail misuse (slow convergence where it hurts)",
+      "scenario": "An analyst models the mean of 30 independent delay components drawn from a heavy-tailed (lognormal-shaped) population, computes P(mean > μ + σ/√n) = 0.1587 from the normal table, and sets a buffer as if that tail were priced. The CLT's 0.1587 is a middle-of-distribution statement; at n = 30 with skewness 6.18, the true probability is 0.1437 — an 10.4% relative error, and errors of this size in the far tail translate directly into understated buffers and surprise breaches.",
+      "parameters": [
+        { "name": "population", "value": "Lognormal(0,1)", "unit": "skewness 6.18", "marking": "illustrative modeling parameter" },
+        { "name": "sample size", "value": 30, "unit": "draws", "marking": "illustrative modeling parameter" }
+      ],
+      "labId": "lab-p5-clt-tails",
+      "derivation": "The Berry–Esseen bound explains the anatomy: the uniform error of the CLT is bounded by $C\\,\\rho_3/(\\sigma^3\\sqrt{n})$, i.e. proportional to the standardized third absolute moment — skewness is the tax and $1/\\sqrt{n}$ is the rate. The lab (200,000 replications per $n$, seed 20260501) measures relative error of the 1-σ tail: 74.3% at $n = 1$, 10.4% at $n = 30$, 1.0% at $n = 1000$ — the $n^{3/2}$ improvement across the sequence is the $1/\\sqrt{n}$ rate doing its work. The control case matters as much: for Exponential(1) at $n = 30$ (skewness 2) the same computation errs by 0.09%. Corrective practice: (i) for skewed parents, use $n$ large enough that the Berry–Esseen-style error is small relative to the decision margin, or simulate; (ii) never read the CLT as pricing more than ~1–2 SDs into the tail at moderate $n$; (iii) when the parent's third moment may not even exist, the CLT's error bound is void — the honest tools are the inequalities of Topic 1.",
+      "selfcheck": {
+        "question": "Why does skewness slow CLT convergence in the tails specifically?",
+        "answer": "The Berry–Esseen error is proportional to the standardized third absolute moment ρ₃/σ³: asymmetric tails leave extra mass that only dilutes as 1/√n, and the surplus lives farthest from the center — so tails converge last.",
+        "hint": "Look at what enters the Berry–Esseen bound, and where the asymmetry's mass sits."
+      },
+      "links": ["p5-clt", "p5-approximation-traps"]
+    },
+    {
+      "id": "trap-p5-gamblers",
+      "name": "The gambler's fallacy (LLN read as a restoring force)",
+      "scenario": "Five heads in a row; the gambler bets on tails \"because the law of large numbers demands correction\". The LLN guarantees the running proportion converges to 0.5 — a statement about the whole trajectory's endpoint, achieved by dilution: as $n$ grows, any finite streak's influence on the proportion vanishes like 1/n. It says nothing about the next draw, whose probability is untouched at 0.5. Meanwhile streaks do not get rarer: the longest run grows like log₂(n) forever — at n = 5000 the median longest run is 11.",
+      "parameters": [
+        { "name": "coin bias", "value": 0.5, "unit": "P(head)", "marking": "illustrative modeling parameter" },
+        { "name": "conditioning streak", "value": 5, "unit": "consecutive heads", "marking": "illustrative modeling parameter" }
+      ],
+      "labId": "lab-p5-lln-gamblers",
+      "derivation": "Formalize both halves. (i) **No compensation**: flips are independent, so $P(\\text{head} \\mid 5 \\text{ heads}) = P(\\text{head}) = 0.5$; the simulation (200,000 sequences, seed 20260503) estimates it at 0.4966 ± 0.0123 (95% CI) over 6,359 qualifying runs — the fair-coin value sits inside the interval, and any mechanism pushing it away from 0.5 would need a physical cause the model does not contain. (ii) **Dilution, not correction**: $\\bar{X}_n = \\frac{S_k}{n} + \\frac{n - k}{n} \\cdot \\bar{X}_{n-k}^{(\\text{future})}$ — the early streak $S_k$ enters divided by $n$, vanishing without any counterbalancing; the proportion converges because early noise is diluted, exactly the Chebyshev derivation's $\\sigma^2/n$. (iii) **Streaks persist**: the longest run of heads in $n$ flips concentrates near $\\log_2 n$ (median 5, 8, 11 at $n = 60, 500, 5000$ vs $\\log_2 n = 5.9, 9.0, 12.3$): the limit process is full of ever-longer streaks. The LLN and the gambler's fallacy are therefore not in tension — one describes the endpoint, the other misreads the path.",
+      "selfcheck": {
+        "question": "A simulation of 5000 flips shows a run of 11 heads. Does this evidence against fairness, roughly?",
+        "answer": "No: the median longest run at n = 5000 is 11 — an 11-run is unremarkable for a fair coin at that length.",
+        "hint": "Compare with the lab's longest-run table (log₂ 5000 ≈ 12.3)."
+      },
+      "links": ["p5-lln", "p5-approximation-traps"]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-p5-clt-tails",
+      "title": "CLT tails: 74% error shrinking to 1%",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260501) with offsets 0/1/2 per n and 3 for the control; fixed",
+      "sampleSize": "200000 replications per n ∈ {1, 30, 1000} plus control",
+      "estimator": "P(X̄ > μ + σ/√n): Monte Carlo vs the CLT normal approximation 1 − Φ(1) = 0.158655; relative error",
+      "observe": "Lognormal parent: relative error 74.3% → 10.4% → 1.0% as n goes 1 → 30 → 1000 (the 1/√n rate, amplified by skewness 6.18). Exponential control at n = 30: 0.09%. Skew, not size, sets the pace.",
+      "codePath": "labs/lab-p5-clt-tails.py",
+      "expectedOutput": "X ~ Lognormal(0,1): mean 1.6487, sd 2.1612, skewness 6.1849\nn =     1: P(X̄ > μ + σ/√n)  MC = 0.091050   CLT = 0.158655   relative error = 74.3%\nn =    30: P(X̄ > μ + σ/√n)  MC = 0.143700   CLT = 0.158655   relative error = 10.4%\nn =  1000: P(X̄ > μ + σ/√n)  MC = 0.157030   CLT = 0.158655   relative error = 1.0%\ncontrast — X ~ Exp(1) at n=30: MC = 0.158800, relative error = 0.09% (light tail, fast convergence)",
+      "trap": true
+    },
+    {
+      "id": "lab-p5-lln-gamblers",
+      "title": "No restoring force: 0.4966 after five heads",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260503) for the conditional estimate, 20260506 for run statistics; fixed",
+      "sampleSize": "200000 sequences × 6 flips; 2000 sequences per length ∈ {60, 500, 5000}",
+      "estimator": "P(head | 5 prior heads) with a 95% CI; median longest run of heads vs log₂(n)",
+      "observe": "The conditional probability sits at 0.5 within Monte-Carlo error for every streak length, while median longest runs grow 5 → 8 → 11 across n = 60 → 500 → 5000, tracking log₂(n) — streaks are a permanent feature of the converging path.",
+      "codePath": "labs/lab-p5-lln-gamblers.py",
+      "expectedOutput": "P(head | 5 heads in a row) = 0.4966 ± 0.0123 (95% CI, 6359 qualifying runs)\nthe fair-coin answer 0.5 sits inside the interval — no 'due' force exists.\nn =    60: median longest run of heads = 5   (log2(n) = 5.9)\nn =   500: median longest run of heads = 8   (log2(n) = 9.0)\nn =  5000: median longest run of heads = 11   (log2(n) = 12.3)\nobserve: proportions converge (LLN) while streaks keep growing — dilution, not compensation.",
+      "trap": true
+    },
+    {
+      "id": "lab-p5-chebyshev-transit",
+      "title": "Guarantees vs estimates: Chebyshev, CLT, exact",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260504); fixed",
+      "sampleSize": 200000,
+      "estimator": "P(|X̄ − 10| > 0.5) for n = 100 averages of Uniform(4,16): empirical, CLT, Chebyshev bound; plus exact Poisson(10) tails vs Markov/Chebyshev",
+      "observe": "Empirical 0.1491 ≈ CLT 0.1489 (symmetric light-tailed parent) vs Chebyshev 0.48 — a valid bound that knows no shape. For Poisson(10), Markov/Chebyshev overstate their tails by 145×/3.6× while staying truthful.",
+      "codePath": "labs/lab-p5-chebyshev-transit.py",
+      "expectedOutput": "X̄ of 100 draws from Uniform(4,16): μ = 10.0, Var = 12.0\nP(|X̄ − 10| > 0.5):\n  empirical      = 0.149075\n  CLT approx     = 0.148915\n  Chebyshev bound = 0.4800  (σ²/(n·t²) — a guarantee, not an estimate)\nPoisson(10): P(X ≥ 20) Markov ≤ 0.5, exact = 0.003454\nPoisson(10): P(|X−10| ≥ 6) Chebyshev ≤ 0.2778, exact = 0.077993"
+    }
+  ],
+  "bankRef": "bank/phase-05.problems.json"
+}

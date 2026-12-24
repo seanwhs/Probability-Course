@@ -1,0 +1,101 @@
+{
+  "schema": "pp.bank.v1",
+  "phase": 5,
+  "title": "Phase 5 problem bank — Limit Theorems & Approximation",
+  "problems": [
+    {
+      "id": "q-p5-01",
+      "type": "numeric",
+      "difficulty": "warm",
+      "tags": ["markov"],
+      "stem": "A non-negative random variable has mean 10. Give the Markov bound on P(X ≥ 40), and the exact Poisson(10) value of P(X ≥ 40) to four decimals.",
+      "answer": "Bound ≤ 0.25; exact ≈ 0.0000 (about 3.5e-20)",
+      "solution": "Markov: $P(X \\geq 40) \\leq 10/40 = 0.25$. The true Poisson(10) tail is astronomically smaller ($e^{-10}10^{40}/40! \\approx 3.5 \\times 10^{-20}$): Markov sees only the mean — a guarantee, not an estimate."
+    },
+    {
+      "id": "q-p5-02",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["chebyshev", "sample-size"],
+      "illustrative": true,
+      "singaporeTheme": "transit.headway",
+      "stem": "iid daily averages with Var = 12 (min²). How many days n are needed for Chebyshev to guarantee P(|X̄ − μ| > 0.5) ≤ 0.10?",
+      "answer": 480,
+      "solution": "$\\sigma^2/(n\\varepsilon^2) \\leq 0.10 \\Rightarrow n \\geq 12/(0.10 \\times 0.25) = 480$. The empirical truth at n = 100 is 0.1491 — Chebyshev needs 480 days to certify what the CLT prices at 100; that trade (certainty of bound vs accuracy of estimate) is the topic's core."
+    },
+    {
+      "id": "q-p5-03",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["clt", "sqrt-n"],
+      "stem": "iid draws with σ = 4. What n makes SD(X̄) ≤ 0.25, and what happens to SD(X̄) if you quadruple that n?",
+      "answer": "n = 256; SD halves to 0.125",
+      "solution": "$\\sigma/\\sqrt{n} \\leq 0.25 \\Rightarrow n \\geq (4/0.25)^2 = 256$. Quadrupling $n$ multiplies $\\sqrt{n}$ by 2, so SD(X̄) halves — the √n law inside every confidence interval and every simulation budget in this portal."
+    },
+    {
+      "id": "q-p5-04",
+      "type": "multiple-choice",
+      "difficulty": "core",
+      "tags": ["lln", "gambler"],
+      "stem": "After 5 heads in a row, which claim is correct for a fair coin?",
+      "choices": ["P(tails next) > 0.5 because the proportion must correct", "P(heads next) = 0.5; the long-run proportion converges by dilution, not compensation", "The proportion converges, so tails is due", "Both outcomes are now more than 0.5"],
+      "answer": "P(heads next) = 0.5; the long-run proportion converges by dilution, not compensation",
+      "solution": "Independence fixes the next flip at 0.5 (simulation: 0.4966 ± 0.0123 over 6,359 qualifying runs). Convergence of the proportion happens because early streaks enter the average divided by n — dilution. Meanwhile the longest run grows like log₂(n) forever: no restoring force exists."
+    },
+    {
+      "id": "q-p5-05",
+      "type": "numeric",
+      "difficulty": "stretch",
+      "tags": ["clt-tails", "lognormal"],
+      "illustrative": true,
+      "stem": "X ~ Lognormal(0,1) (skewness 6.18). The lab measures relative error of the CLT's 1-σ tail estimate: 74.3% (n=1), 10.4% (n=30), 1.0% (n=1000). Roughly how does the error scale with n, and which theorem's bound has this shape?",
+      "answer": "Error ∝ 1/√n (roughly); Berry–Esseen, whose bound is C·ρ₃/(σ³√n)",
+      "solution": "From 1 to 30 the error fell ~7× ($\\sqrt{30} = 5.5$); from 30 to 1000 it fell ~10× ($\\sqrt{1000/30} = 5.8$) — consistent with the $1/\\sqrt{n}$ rate, amplified by the standardized third absolute moment $\\rho_3/\\sigma^3$ (≈ 16.2 for the lognormal — skew is the tax)."
+    },
+    {
+      "id": "q-p5-06",
+      "type": "short-derivation",
+      "difficulty": "core",
+      "tags": ["wlln"],
+      "stem": "Prove the weak law of large numbers for iid X_i with mean μ and finite variance σ²: P(|X̄_n − μ| ≥ ε) ≤ σ²/(nε²). Name each ingredient used.",
+      "answer": "E[X̄] = μ by linearity; Var(X̄) = σ²/n by independence (variances add, 1/n² normalization); Chebyshev gives the bound.",
+      "solution": "Linearity of expectation: $E[\\bar{X}_n] = \\mu$ — no independence needed. Independence: $\\mathrm{Var}(\\bar{X}_n) = \\frac{1}{n^2} \\sum \\mathrm{Var}(X_i) = \\sigma^2/n$. Chebyshev with $a = \\varepsilon$: $P(|\\bar{X}_n - \\mu| \\geq \\varepsilon) \\leq \\frac{\\sigma^2/n}{\\varepsilon^2} \\to 0$. Ingredients: linearity, variance additivity under independence, Chebyshev (itself Markov on the squared deviation). The finite-variance hypothesis is dropped by Khinchin's version; Etemadi's SLLN needs only $E|X| < \\infty$."
+    },
+    {
+      "id": "q-p5-07",
+      "type": "numeric",
+      "difficulty": "core",
+      "tags": ["delta-method"],
+      "stem": "X̄ averages n = 100 iid Poisson(10) counts. Using the delta method with g(x) = √x, give the approximate SD of √X̄, and compare with the simulated 0.0512 at λ = 10.",
+      "answer": "0.05; the simulated 0.0512 is 2.4% higher — the second-order term",
+      "solution": "$g'(\\lambda) = 1/(2\\sqrt{\\lambda})$, so $\\mathrm{SD}(g(\\bar{X})) \\approx \\sqrt{\\lambda} \\cdot \\frac{1}{2\\sqrt{\\lambda}} \\cdot \\frac{1}{\\sqrt{n}} = \\frac{1}{2\\sqrt{n}} = 0.05$. The variance-stabilization is why the limit variance is 1/4 regardless of λ; the 2.4% gap at λ = 10 is the neglected second-order term, shrinking as λ grows."
+    },
+    {
+      "id": "q-p5-08",
+      "type": "numeric",
+      "difficulty": "warm",
+      "tags": ["runs", "extremes"],
+      "stem": "For a fair coin, the lab's median longest run of heads: 5 at n = 60, 8 at n = 500, 11 at n = 5000. What is the growth law, and what does it imply about \"correction\"?",
+      "answer": "Longest run ≈ log₂(n); streaks grow forever while the proportion converges — no restoring force",
+      "solution": "$\\log_2 60 = 5.9$, $\\log_2 500 = 9.0$, $\\log_2 5000 = 12.3$ — the medians track it. Convergence of the running proportion (LLN) coexists with ever-longer streaks: dilution swamps old streaks rather than erasing them. An 11-run at n = 5000 is unremarkable, not evidence of bias."
+    },
+    {
+      "id": "q-p5-09",
+      "type": "short-derivation",
+      "difficulty": "stretch",
+      "tags": ["berry-esseen"],
+      "stem": "State the Berry–Esseen bound for the CLT and identify which population property controls the rate. Why does a lognormal parent converge so much more slowly than an exponential one?",
+      "answer": "sup_x |P((X̄−μ)/(σ/√n) ≤ x) − Φ(x)| ≤ C·ρ₃/(σ³√n) with universal C (best bound ≈ 0.4748); the standardized third absolute moment ρ₃/σ³ controls the rate; lognormal ρ₃/σ³ ≈ 6.1 vs exponential ≈ 2.4 — the lognormal pays ~2.5× the tax at every n.",
+      "solution": "The bound is uniform over all x — it prices the **whole** distribution, tails included. For Exp(1), $\\rho_3 = E|X-1|^3 = 2.41$ (numerically verified); for Lognormal(0,1), $\\rho_3/\\sigma^3 = 6.08$ (numerically verified; the signed skewness 6.18 is nearly the same for a right-skewed law). The error decays at $1/\\sqrt{n}$ in both cases, but the lognormal's constant is ~2.5× larger — matching the lab: at n = 30 the exponential parent errs by 0.09% while the lognormal errs by 10.4%."
+    },
+    {
+      "id": "q-p5-10",
+      "type": "numeric",
+      "difficulty": "stretch",
+      "tags": ["chebyshev", "exact-tail"],
+      "stem": "For Poisson(10): compute the exact P(|X − 10| ≥ 6) to four decimals, and compare with the Chebyshev bound.",
+      "answer": "Exact 0.0780; Chebyshev bound 0.2778",
+      "solution": "Exact: $P(X \\leq 4) + P(X \\geq 16) = 0.029252 + 0.048741 = 0.077993$. Chebyshev: $\\lambda/6^2 = 10/36 = 0.2778$ — truthful, 3.6× loose, and computed without knowing the distribution was Poisson. Use bounds when moments are all you trust; use exact/CLT when shape is known."
+    }
+  ]
+}

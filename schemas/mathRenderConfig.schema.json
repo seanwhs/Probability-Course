@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://probability-portal.local/schemas/mathRenderConfig.schema.json",
+  "title": "Math rendering configuration",
+  "description": "Instance: content/math-config.json. Consumed by js/mathrender.js. The renderer loads KaTeX from the pinned CDN with subresource integrity and a bounded timeout; on failure it degrades to fallbackMode ('tex-source' shows readable TeX in styled code blocks — never silent).",
+  "type": "object",
+  "required": ["engine", "engineVersion", "cdnBaseJs", "cdnBaseCss", "sri", "loadTimeoutMs", "fallbackMode", "delimiters", "maxRenderChars"],
+  "additionalProperties": false,
+  "properties": {
+    "engine": { "const": "katex" },
+    "engineVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "cdnBaseJs": { "type": "string", "pattern": "^https://cdn\\.jsdelivr\\.net/npm/katex@" },
+    "cdnBaseCss": { "type": "string", "pattern": "^https://cdn\\.jsdelivr\\.net/npm/katex@" },
+    "sri": {
+      "type": "object",
+      "required": ["js", "css"],
+      "additionalProperties": false,
+      "properties": {
+        "js": { "type": "string", "pattern": "^sha384-" },
+        "css": { "type": "string", "pattern": "^sha384-" }
+      }
+    },
+    "loadTimeoutMs": { "type": "integer", "minimum": 2000, "maximum": 60000 },
+    "fallbackMode": { "type": "string", "enum": ["tex-source", "unicode"] },
+    "delimiters": {
+      "type": "object",
+      "required": ["inline", "display"],
+      "additionalProperties": false,
+      "properties": {
+        "inline": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } },
+        "display": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } }
+      }
+    },
+    "maxRenderChars": { "type": "integer", "minimum": 1000, "description": "Guard rail: skip KaTeX for blocks longer than this; fall back to source view." }
+  }
+}

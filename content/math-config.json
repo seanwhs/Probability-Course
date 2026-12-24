@@ -1,0 +1,17 @@
+{
+  "engine": "katex",
+  "engineVersion": "0.19.1",
+  "cdnBaseJs": "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js",
+  "cdnBaseCss": "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css",
+  "sri": {
+    "js": "sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE",
+    "css": "sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG"
+  },
+  "loadTimeoutMs": 12000,
+  "fallbackMode": "tex-source",
+  "delimiters": {
+    "inline": ["$", "$"],
+    "display": ["$$", "$$"]
+  },
+  "maxRenderChars": 6000
+}

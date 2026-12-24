@@ -1,0 +1,166 @@
+{
+  "lab-p1-bayes-clinic": {
+    "n": 100000,
+    "n_positive": 6630,
+    "npv_exact": 0.997856,
+    "ppv_est": 0.268326,
+    "ppv_exact": 0.268657
+  },
+  "lab-p1-birthday": {
+    "est": 0.8907,
+    "exact": 0.89123,
+    "m": 20000,
+    "n": 40
+  },
+  "lab-p2-binomial-poisson": {
+    "bad_exact_le5": 0.020695,
+    "bad_poisson_le5": 0.067086,
+    "bad_rel_err": 2.2417,
+    "bad_sim_le5": 0.02069,
+    "good_exact": 0.404646,
+    "good_poisson": 0.406006,
+    "good_rel_err": 0.0034
+  },
+  "lab-p2-geometric-memoryless": {
+    "analytic": 0.09112,
+    "cond_est": 0.08907,
+    "hazards": [
+      0.5497,
+      0.551,
+      0.5524,
+      0.555
+    ],
+    "mean_attempts_est": 1.816,
+    "mean_attempts_exact": 1.8182
+  },
+  "lab-p3-transit-wait": {
+    "exp_tail15": 0.2231,
+    "exp_wait_est": 10.0093,
+    "mean_headway": 10.0,
+    "observed_headway_est": 11.2003,
+    "observed_headway_exact": 11.2,
+    "wait_est": 5.589,
+    "wait_exact": 5.6
+  },
+  "lab-p3-zero-correlation": {
+    "cond_y_est": 2.5148,
+    "cond_y_exact": 2.5251,
+    "disk_joint": 0.02496,
+    "disk_product": 0.03887,
+    "mean_y_est": 1.003,
+    "rho_disk": -0.000551,
+    "rho_square": -0.001648
+  },
+  "lab-p4-epsilon-conditioning": {
+    "limit": 0.3333333333333333,
+    "sphere_arc": 0.5,
+    "sphere_wedge": 0.292893,
+    "strip": {
+      "0.001": {
+        "cond_mean": 0.333563,
+        "prob": 0.001994
+      },
+      "0.01": {
+        "cond_mean": 0.334152,
+        "prob": 0.019856
+      },
+      "0.1": {
+        "cond_mean": 0.324961,
+        "prob": 0.189814
+      }
+    }
+  },
+  "lab-p4-lead-time-convolution": {
+    "mean_S_est": 1.5026,
+    "mean_S_exact": 1.5,
+    "p_gt3_est": 0.09753,
+    "p_gt3_exact": 0.097095
+  },
+  "lab-p5-chebyshev-transit": {
+    "chebyshev": 0.48,
+    "clt": 0.148915,
+    "empirical": 0.149075,
+    "poisson_ge20_exact": 0.003454,
+    "poisson_twosided_exact": 0.077993
+  },
+  "lab-p5-clt-tails": {
+    "exp30_mc": 0.1588,
+    "exp30_rel_err": 0.0009,
+    "n1000_mc": 0.15703,
+    "n1000_rel_err": 0.0103,
+    "n1_mc": 0.09105,
+    "n1_rel_err": 0.7425,
+    "n30_mc": 0.1437,
+    "n30_rel_err": 0.1041
+  },
+  "lab-p5-lln-gamblers": {
+    "longest_run_median_n500": 8.0,
+    "longest_run_median_n5000": 11.0,
+    "longest_run_median_n60": 5.0,
+    "n_cond": 6359,
+    "p_head_after5": 0.4966
+  },
+  "lab-p6-bayes-updating": {
+    "mc_mean": 0.084741,
+    "posterior_mean": 0.084615,
+    "posterior_sd": 0.024316,
+    "predictive_ge4_of_10": 0.00975,
+    "prior_mean": 0.02,
+    "sequential_matches": true
+  },
+  "lab-p6-branching": {
+    "mean_offspring": 0.9,
+    "q_smallest_root": 1.0,
+    "super_m": 1.1,
+    "super_q": 0.8,
+    "super_survival": 0.2,
+    "survival_est": 0.0
+  },
+  "lab-p6-markov-stationary": {
+    "p1_stationary": [
+      0.333333,
+      0.333333,
+      0.333333
+    ],
+    "p2_eigen": [
+      0.567164,
+      0.253731,
+      0.179104
+    ],
+    "p2_empirical": [
+      0.568972,
+      0.252226,
+      0.178802
+    ],
+    "p2_power": [
+      0.567164,
+      0.253731,
+      0.179104
+    ],
+    "residual": 0.0
+  },
+  "lab-p6-monte-carlo-leadtime": {
+    "ci_half": 0.00157,
+    "mean_S": 8.4972,
+    "p90": 10.396,
+    "p99": 12.252,
+    "p_gt10": 0.15052
+  },
+  "lab-p6-poisson-thinning": {
+    "corr": 0.0009,
+    "mean1": 3.0012,
+    "mean2": 5.0053,
+    "p_busy_30min": 0.2149,
+    "var1": 3.0092,
+    "var2": 5.0259
+  },
+  "lab-p6-simulation-bugs": {
+    "buggy_std": 0.0,
+    "fixed_mean": 0.999007,
+    "fixed_std": 0.138599,
+    "shared_mean_a": 1.000564,
+    "shared_mean_b": 1.000223,
+    "split_mean_a": 1.000092,
+    "split_mean_b": 0.998569
+  }
+}

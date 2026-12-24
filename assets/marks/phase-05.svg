@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" >
+<rect width="96" height="96" rx="14" fill="#ffffff"/>
+<rect x="1.5" y="1.5" width="93" height="93" rx="12.5" fill="none" stroke="#0b6b63" stroke-width="2.5"/>
+<path d="M 18 70 C 34 70, 38 26, 48 26 C 58 26, 62 70, 78 70" fill="none" stroke="#0b6b63" stroke-width="4" stroke-linecap="round"/>
+<line x1="18" y1="70" x2="78" y2="70" stroke="#ddd6cc" stroke-width="2.5"/>
+<line x1="48" y1="26" x2="48" y2="70" stroke="#b45309" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="14" y="20" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c5361">05</text>
+</svg>

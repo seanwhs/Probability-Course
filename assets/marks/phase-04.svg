@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" >
+<rect width="96" height="96" rx="14" fill="#ffffff"/>
+<rect x="1.5" y="1.5" width="93" height="93" rx="12.5" fill="none" stroke="#0b6b63" stroke-width="2.5"/>
+<rect x="24" y="26" width="11" height="11" rx="2.5" fill="#0b6b63" opacity="0.95"/>
+<rect x="58" y="26" width="11" height="11" rx="2.5" fill="#0b6b63" opacity="0.59"/>
+<rect x="41" y="43" width="11" height="11" rx="2.5" fill="#0b6b63" opacity="0.77"/>
+<rect x="24" y="60" width="11" height="11" rx="2.5" fill="#0b6b63" opacity="0.95"/>
+<rect x="58" y="60" width="11" height="11" rx="2.5" fill="#0b6b63" opacity="0.59"/>
+<text x="14" y="20" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c5361">04</text>
+</svg>

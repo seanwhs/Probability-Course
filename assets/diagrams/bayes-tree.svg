@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" class="themed">
+<style>
+:root { --ink:#21242a; --soft:#4c5361; --accent:#0b6b63; --accent2:#b45309; --line:#ddd6cc; --panel:#ffffff; }
+@media (prefers-color-scheme: dark) { :root { --ink:#e9e7e2; --soft:#b8bdc7; --accent:#43b8ac; --accent2:#f0b352; --line:#2c333d; --panel:#1b2027; } }
+</style>
+
+<rect width="900" height="560" fill="var(--panel)" stroke="var(--line)" rx="10"/>
+<text x="30" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="bold" fill="var(--ink)">Screening test as a probability tree</text>
+<text x="30" y="72" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="15" fill="var(--soft)">prevalence 2% · sensitivity 90% · specificity 95% (illustrative modeling parameters)</text>
+<rect x="40" y="240" width="150" height="52" rx="8" fill="var(--accent)"/>
+<text x="115" y="272" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffffff">100,000 adults</text>
+<path d="M 190 266 L 330 140" stroke="var(--ink)" stroke-width="2.5"/><path d="M 190 266 L 330 392" stroke="var(--ink)" stroke-width="2.5"/>
+<text x="240" y="188" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="15" fill="var(--accent2)">2% × 100,000</text>
+<text x="240" y="345" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="15" fill="var(--soft)">98% × 100,000</text>
+<rect x="330" y="112" width="190" height="52" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="425" y="144" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" fill="var(--ink)">Diseased — 2,000</text>
+<rect x="330" y="364" width="190" height="52" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="2.5"/>
+<text x="425" y="396" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" fill="var(--ink)">Healthy — 98,000</text>
+<path d="M 520 138 L 660 96" stroke="var(--ink)" stroke-width="2"/><path d="M 520 138 L 660 180" stroke="var(--ink)" stroke-width="2"/>
+<path d="M 520 390 L 660 348" stroke="var(--ink)" stroke-width="2"/><path d="M 520 390 L 660 432" stroke="var(--ink)" stroke-width="2"/>
+<text x="560" y="104" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="var(--soft)">sens 90%</text>
+<text x="560" y="330" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="var(--soft)">spec 95%</text>
+<rect x="660" y="78" width="180" height="44" rx="7" fill="var(--accent)" stroke="var(--line)"/>
+<text x="750" y="106" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">1,800 true +</text>
+<rect x="660" y="162" width="180" height="44" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+<text x="750" y="190" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="bold" fill="var(--ink)">200 missed −</text>
+<rect x="660" y="330" width="180" height="44" rx="7" fill="var(--trap,#8f1d1d)" stroke="var(--line)"/>
+<text x="750" y="358" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">4,900 false +</text>
+<rect x="660" y="414" width="180" height="44" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+<text x="750" y="442" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="bold" fill="var(--ink)">93,100 true −</text>
+<rect x="40" y="486" width="800" height="52" rx="8" fill="var(--accent)"/>
+<text x="440" y="519" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#ffffff">Positive pool = 6,700 → P(diseased | positive) = 1,800 / 6,700 = 26.9% — not 90%</text>
+</svg>

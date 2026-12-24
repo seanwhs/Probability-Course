@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" >
+<rect width="600" height="450" fill="#faf8f5"/>
+<rect x="0" y="0" width="600" height="10" fill="#0b6b63"/>
+<text x="44" y="92" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="20" font-weight="bold" fill="#0b6b63" letter-spacing="3">PHASE 02</text>
+<rect x="150" y="316" width="26" height="14" fill="#0b6b63" rx="3" opacity="0.9"/>
+<rect x="190" y="272" width="26" height="58" fill="#0b6b63" rx="3" opacity="0.9"/>
+<rect x="230" y="218" width="26" height="112" fill="#0b6b63" rx="3" opacity="0.9"/>
+<rect x="270" y="202" width="26" height="128" fill="#0b6b63" rx="3" opacity="0.9"/>
+<rect x="310" y="234" width="26" height="96" fill="#0b6b63" rx="3" opacity="0.9"/>
+<rect x="350" y="279" width="26" height="51" fill="#0b6b63" rx="3" opacity="0.9"/>
+<rect x="390" y="313" width="26" height="17" fill="#0b6b63" rx="3" opacity="0.9"/>
+<rect x="430" y="326" width="26" height="4" fill="#0b6b63" rx="3" opacity="0.9"/>
+<text x="150" y="360" font-family="'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="15" fill="#4c5361">Poisson(4) · Binomial(10, 0.3)</text>
+<text x="44" y="404" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="bold" fill="#21242a">Discrete Random Variables</text>
+<text x="44" y="430" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#4c5361">six families · PMF · expectation · prereq: series.basic</text>
+</svg>

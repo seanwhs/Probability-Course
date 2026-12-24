@@ -1,0 +1,272 @@
+{
+  "id": "phase-01",
+  "number": 1,
+  "title": "Foundations & Combinatorics",
+  "subtitle": "Sample spaces, axioms, conditional probability, Bayes' theorem, independence, permutations/combinations, and inclusion–exclusion.",
+  "prereqs": ["algebra.hs"],
+  "prereqNote": "Phase 1 assumes comfort with high-school algebra (manipulating equations, fractions, exponents). Calculus appears nowhere in this phase — the calculus derivations begin in Phase 3, and measure-theoretic asides are optional from Phase 1 onward.",
+  "estMinutes": 120,
+  "summary": "Probability begins as bookkeeping with a conscience: name the outcomes, assign mass that sums to one, and update honestly when evidence arrives. This phase builds the axioms and the two operations that everything later depends on — conditioning (Bayes) and counting (combinatorics) — through a screening-test story that almost every reader initially gets wrong, and a birthday puzzle that intuition underestimates by a factor of eight.",
+  "topics": [
+    {
+      "id": "p1-sample-spaces",
+      "title": "Sample spaces, events, and the axioms",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "A probability model starts with three decisions, and the discipline is in making them explicitly. First, the **sample space** $\\Omega$: the complete list of mutually exclusive outcomes of the experiment. Second, **events**: subsets of $\\Omega$ we care about — \"the train arrived late\", \"the patient tests positive\". Third, a rule that assigns each event a number in $[0,1]$ coherently. The classic adult mistake is skipping the first step: if $\\Omega$ is ambiguous (\"what counts as one trip?\"), every downstream number inherits the ambiguity. In this portal each Singapore case study states its $\\Omega$ explicitly before any probability is quoted."
+        },
+        {
+          "kind": "definition",
+          "rigor": "applied",
+          "title": "Kolmogorov's axioms",
+          "md": "A probability measure $P$ on a sample space $\\Omega$ assigns to each event $A$ a number $P(A)$ such that:\n1. $P(A) \\geq 0$ for every event $A$ (non-negativity).\n2. $P(\\Omega) = 1$ (total certainty).\n3. For mutually exclusive events $A_1, A_2, \\ldots$ (no two can happen together), $P(A_1 \\cup A_2 \\cup \\cdots) = P(A_1) + P(A_2) + \\cdots$ (additivity).\n\nFrom these three rules everything in this portal follows: complements $P(A^c) = 1 - P(A)$, monotonicity ($A \\subseteq B$ implies $P(A) \\leq P(B)$), and the inclusion–exclusion corrections of Topic 4."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "One commute, three sample spaces",
+          "md": "A commuter travels from Woodlands to the CBD. If $\\Omega = \\{$on time, late$\\}$, the model tracks a single binary outcome. If $\\Omega = \\{$waiting time in minutes$\\} = \\{0, 1, 2, \\ldots\\}$, we can ask about $P(\\text{wait} > 10)$ but every event must be a set of integers. If $\\Omega = \\{$(train, bus) service-state pairs$\\}$, we can model joint delays but the event space grows. None is wrong; each answers different questions. Choosing $\\Omega$ **before** seeing data is what separates a model from a rationalization."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Measure-theoretic framing",
+          "md": "Formally, $P$ is a **measure** on a $\\sigma$-algebra $\\mathcal{F} \\subseteq 2^{\\Omega}$: a collection closed under complement and countable unions, and $P: \\mathcal{F} \\to [0,1]$ is countably additive with $P(\\Omega) = 1$. The pair $(\\Omega, \\mathcal{F}, P)$ is a probability space. Axiom 3 above is countable additivity — the jump from finite to countable unions is not cosmetic: it is what allows laws of large numbers and the Borel–Cantelli lemmas later. On uncountable $\\Omega$ (say, waiting time in $\\mathbb{R}_+$) one cannot always take $\\mathcal{F} = 2^{\\Omega}$ with a translation-invariant assignment (Vitali), which is why \"events\" must be declared measurable in advance. Nothing in the applied track requires this language; it is the scaffolding that makes the later limit theorems honest."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "Events $A$ and $B$ satisfy $P(A) = 0.4$, $P(B) = 0.25$, and they are mutually exclusive. What is $P(A \\cup B)$?",
+          "answer": "0.65",
+          "hint": "Mutually exclusive means no overlap: additivity has no correction term."
+        }
+      ]
+    },
+    {
+      "id": "p1-conditional-bayes",
+      "title": "Conditional probability and Bayes' theorem",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Conditioning is the operation that makes probability useful: it re-weights the world after evidence arrives. $P(A \\mid B)$ answers \"given that $B$ happened, how likely is $A$?\" — it is a new probability measure on a smaller world where $B$ is certain. Bayes' theorem is the bookkeeping rule for swapping the direction of that question: from $P(\\text{evidence} \\mid \\text{cause})$, which labs and machines give us, to $P(\\text{cause} \\mid \\text{evidence})$, which decisions need. The direction swap is where most real-world probability errors live, and the clinic case study below is the canonical example."
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "Conditional probability & Bayes' theorem",
+          "md": "For $P(B) > 0$:\n$$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$$\nBayes' theorem follows by expanding $P(A \\cap B)$ both ways:\n$$P(A \\mid B) = \\frac{P(B \\mid A)\\, P(A)}{P(B)}$$\nWith a partition $\\{H_i\\}$ of causes and evidence $E$, the **law of total probability** fills the denominator:\n$$P(H_i \\mid E) = \\frac{P(E \\mid H_i)\\, P(H_i)}{\\sum_j P(E \\mid H_j)\\, P(H_j)}$$"
+        },
+        {
+          "kind": "story",
+          "rigor": "applied",
+          "storyId": "story-p1-clinic-screening"
+        },
+        {
+          "kind": "image",
+          "rigor": "applied",
+          "src": "assets/diagrams/bayes-tree.svg",
+          "alt": "Bayes tree diagram: prevalence splitting into diseased and healthy branches, then positive and negative test results, with posterior probability 26.9% on the diseased-and-positive path",
+          "caption": "The screening numbers as a tree. The positive-test pool is dominated by the false positives from the large healthy branch — that is why P(disease | positive) is 26.9%, not 90%."
+        },
+        {
+          "kind": "trap",
+          "rigor": "applied",
+          "trapId": "trap-p1-base-rate"
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Odds form and likelihood ratios",
+          "md": "For decision work the odds form of Bayes is often cleaner. Write prior odds $O_{prior} = P(H)/P(\\bar{H})$ and the likelihood ratio $LR = P(E \\mid H)/P(E \\mid \\bar{H})$. Then\n$$O_{post} = O_{prior} \\cdot LR$$\nFor the clinic: $O_{prior} = 0.02/0.98 = 0.020408$, and for a positive result $LR_{+} = 0.90/0.05 = 18$, so $O_{post} = 0.367347$, i.e. $P(H \\mid +) = 0.367347/1.367347 = 0.268657$ — matching the tree. The odds form separates **how strong the evidence is** ($LR$) from **how common the cause is** (prior), which is exactly the decomposition intuition skips. Note $LR_{+} = 18$ sounds decisive and still yields a 27% posterior: strength of evidence and posterior probability are different quantities."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Conditioning as disintegration",
+          "md": "When $P(B) = 0$ the elementary formula is undefined, yet statements like $P(\\text{wait} \\in [2,3] \\mid \\text{headway} = 10)$ are meaningful. The machinery is the **regular conditional distribution**: for a real random variable $X$ there exists a kernel $x \\mapsto P(\\cdot \\mid X = x)$, unique $P$-a.s., such that $P(A \\cap \\{X \\in C\\}) = \\int_C P(A \\mid X = x)\\, P_X(dx)$ — a consequence of the Radon–Nikodym theorem applied to the sub-measure $A \\mapsto P(A \\cap \\{X \\in C\\})$ dominated by the law $P_X$ of $X$. The value at any single $x$ is arbitrary; the kernel as a whole is the object. Phase 4's trap lab shows what goes wrong when the \"how\" of the limit is left implicit (Borel–Kolmogorov)."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "A test has sensitivity 0.90 and specificity 0.95, and prevalence is 0.02. A person tests positive. What is the posterior probability of disease, to two decimal places? (Use $0.90 \\times 0.02 / (0.90 \\times 0.02 + 0.05 \\times 0.98)$.)",
+          "answer": "0.27",
+          "hint": "The numerator is 0.018; the denominator is 0.018 + 0.049 = 0.067."
+        }
+      ]
+    },
+    {
+      "id": "p1-independence",
+      "title": "Independence and its failure modes",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Two events are independent when learning one does not change the probability of the other: $P(A \\cap B) = P(A)\\,P(B)$, equivalently $P(A \\mid B) = P(A)$. Independence is the assumption that makes large computations factor into small ones, so it is applied everywhere — often where it does not hold. Two failure modes dominate practice: confusing **disjoint** (cannot co-occur: $P(A \\cap B) = 0$) with independent (no information flow: $P(A \\cap B) = P(A)P(B)$, which for non-trivial events is > 0), and assuming that pairwise independence of many events implies their mutual independence — it does not."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Pairwise independence is not mutual independence",
+          "md": "Toss two fair coins; let $A = \\{$coin 1 heads$\\}$, $B = \\{$coin 2 heads$\\}$, $C = \\{$the two coins match$\\}$. Each pair among $A, B, C$ is independent (check $P(A \\cap C) = P(\\text{HH or TT and first H}) $... concretely: $P(A)=P(B)=P(C)=1/2$ and each pairwise intersection has probability $1/4$). But $P(A \\cap B \\cap C) = 1/4 \\neq (1/2)^3$: if $A$ and $B$ both hold, $C$ holds with certainty. Mutual independence requires **all** $2^n$ sub-collections to factor, not just pairs."
+        },
+        {
+          "kind": "definition",
+          "rigor": "calculus",
+          "title": "Mutual independence of events and variables",
+          "md": "Events $A_1, \\ldots, A_n$ are mutually independent if for every sub-collection $I \\subseteq \\{1,\\ldots,n\\}$, $P(\\bigcap_{i \\in I} A_i) = \\prod_{i \\in I} P(A_i)$. Random variables $X_1, \\ldots, X_n$ are independent if the events $\\{X_i \\in B_i\\}$ are mutually independent for all measurable sets $B_i$. Consequences used constantly later: expectation factors for products of independent variables ($E[XY] = E[X]E[Y]$), and variances add for independent summands — but $E[XY] = E[X]E[Y]$ alone (zero correlation) does **not** imply independence, as Phase 3's trap lab demonstrates with a counterexample."
+        },
+        {
+          "kind": "measure-note",
+          "rigor": "measure",
+          "title": "Independence of σ-algebras",
+          "md": "The correct primitive is independence of $\\sigma$-algebras: $\\mathcal{G}, \\mathcal{H}$ are independent if $P(G \\cap H) = P(G)P(H)$ for all $G \\in \\mathcal{G}, H \\in \\mathcal{H}$. Variables are independent iff their generated $\\sigma$-algebras are. This formulation is what makes statements like \"the future is independent of the past given the present\" (Markov property, Phase 6) precise: it is a statement about conditional independence of $\\sigma$-algebras, not of individual events."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "If $A$ and $B$ are mutually exclusive with $P(A) = 0.4$ and $P(B) = 0.25$, are they independent? Compute $P(A \\cap B)$ and compare with $P(A)P(B)$.",
+          "answer": "No: P(A∩B)=0 but P(A)P(B)=0.10, and 0 ≠ 0.10.",
+          "hint": "Disjoint events (with positive probabilities) always carry information about each other: if A happened, B did not."
+        }
+      ]
+    },
+    {
+      "id": "p1-counting",
+      "title": "Counting: permutations, combinations, inclusion–exclusion",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Combinatorics is the arithmetic of equally likely sample spaces: if all outcomes are equally likely, $P(A) = |A| / |\\Omega|$, and the whole problem becomes careful counting. The two workhorses: **permutations** (ordered arrangements, $n!/(n-k)!$ ways to arrange $k$ of $n$) and **combinations** (unordered selections, $\\binom{n}{k} = n!/(k!(n-k)!)$). The practical skill is asking whether the real-world selection process rewards or ignores order — seats on a shift roster versus members of a project team."
+        },
+        {
+          "kind": "formula",
+          "rigor": "applied",
+          "title": "Inclusion–exclusion",
+          "md": "For two events:\n$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$\nFor three:\n$$P(A \\cup B \\cup C) = P(A) + P(B) + P(C) - P(A \\cap B) - P(A \\cap C) - P(B \\cap C) + P(A \\cap B \\cap C)$$\nEach pairwise intersection gets subtracted once, but subtracting all pairs removes the triple intersection three times, so it must be added back once. Alternating corrections continue for any number of events."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Three anomaly rules, one union",
+          "md": "A transit card anti-fraud screen (illustrative modeling parameter) reviews 120 commuters in a month. Rule A trips for 45 commuters, B for 30, C for 25; the pairwise overlaps are $|A \\cap B| = 12$, $|A \\cap C| = 10$, $|B \\cap C| = 8$; all three trip together for 3 commuters. Then $|A \\cup B \\cup C| = 45 + 30 + 25 - 12 - 10 - 8 + 3 = 73$: flagged commuters cannot be summed naively (123 > 120!). Beyond the union, $|\\text{exactly one rule}| = 73 - (12 + 10 + 8) + 2 \\cdot 3 = 49$ commuters, and 47 are never flagged. The pattern \"sum, correct pairwise, correct triple\" generalizes; the numbers here are a worked scenario, not a report about any real system."
+        },
+        {
+          "kind": "lab",
+          "rigor": "applied",
+          "labId": "lab-p1-birthday"
+        },
+        {
+          "kind": "derivation",
+          "rigor": "calculus",
+          "title": "Why the birthday number is what it is",
+          "md": "The event \"at least two of $n$ people share a birthday\" has a messy union structure, so compute the complement: all birthdays distinct. Ordered assignment: $365^n$ equally likely outcomes; distinct assignments: $365 \\cdot 364 \\cdots (365-n+1)$. Hence\n$$P(\\text{share}) = 1 - \\prod_{i=0}^{n-1} \\frac{365 - i}{365} = 1 - \\frac{365!}{(365-n)!\\, 365^n}$$\nAt $n = 40$ this is $1 - 0.108768 = 0.891232$. The complement trick — compute $1 - P(\\text{all distinct})$ instead of a many-term inclusion–exclusion — is the standard move whenever \"at least one\" appears, and the lab verifies the closed form against simulation to five decimals."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "A project team picks 3 members from 8 candidates to review a report (order irrelevant), and separately assigns 3 of the 8 to a Monday/Tuesday/Wednesday duty roster (order matters). How many ways for each?",
+          "answer": "56 combinations; 336 permutations",
+          "hint": "Combinations: 8!/(3!·5!). Permutations: 8·7·6."
+        }
+      ]
+    },
+    {
+      "id": "p1-total-probability",
+      "title": "Partitions and the law of total probability",
+      "blocks": [
+        {
+          "kind": "prose",
+          "rigor": "applied",
+          "md": "Many real questions are answered by slicing: split the world into cases, compute the answer in each, and weight by how likely each case is. That is the law of total probability — the numerator's blueprint in Bayes' theorem. It is also the correct cure for base-rate neglect: the \"base rate\" is literally the weight of the branch you are conditioning away from. A partition $B_1, \\ldots, B_k$ must cover the sample space and be mutually exclusive; then any event $A$ has $P(A) = \\sum_i P(A \\mid B_i) P(B_i)$."
+        },
+        {
+          "kind": "example",
+          "rigor": "applied",
+          "title": "Two service windows, one queue",
+          "md": "A service counter (illustrative modeling parameter) routes 70% of customers to self-service and 30% to a staffed window. Resolution times exceed 10 minutes for 10% of self-service cases and 45% of staffed cases. Then $P(>10\\text{ min}) = 0.10 \\times 0.70 + 0.45 \\times 0.30 = 0.205$: one in five customers. The reverse question — a customer who exceeded 10 minutes, how likely were they staffed-window? — is Bayes: $0.45 \\times 0.30 / 0.205 = 0.6585$. Total probability builds the denominator; Bayes spends it."
+        },
+        {
+          "kind": "formula",
+          "rigor": "calculus",
+          "title": "Total expectation (tower rule)",
+          "md": "The same slicing works for expectations, and does not require independence:\n$$E[X] = \\sum_i E[X \\mid B_i]\\, P(B_i) \\quad \\text{(discrete)} \\qquad E[X] = E[E[X \\mid Y]] \\quad \\text{(general)}$$\nPhase 4 uses the continuous form to dissect the bivariate normal; Phase 5 uses it to prove the variance decomposition $\\mathrm{Var}(X) = E[\\mathrm{Var}(X \\mid Y)] + \\mathrm{Var}(E[X \\mid Y])$, which underlies the inspection paradox in Phase 3."
+        },
+        {
+          "kind": "selfcheck",
+          "rigor": "applied",
+          "question": "Using the two-window example numbers, what is P(staffed window | took more than 10 minutes)?",
+          "answer": "0.66",
+          "hint": "0.45 × 0.30 = 0.135 over 0.205; give two decimals."
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-p1-clinic-screening",
+      "title": "A screening letter arrives",
+      "theme": "clinic.screening",
+      "setting": "A polyclinic-style screening drive for a chronic condition runs a quick finger-prick test on working adults during an office health campaign.",
+      "narrative": "The test is good: it detects 90% of true cases (sensitivity) and clears 95% of healthy people (specificity). The condition affects about 2% of the adult cohort. You test positive and the letter's headline says the test is \"90% accurate\". The correct question is not \"how accurate is the test\" but \"how common is the condition\" — out of every 100,000 screened adults, about 2,000 have the condition and 1,800 of them test positive, while 98,000 are healthy and 4,900 of them also test positive. Your positive test puts you in a pool of 6,700 people of whom 1,800 are true cases: a 26.9% posterior. Every figure here — prevalence, sensitivity, specificity, and the resulting pool arithmetic — is an illustrative modeling parameter chosen to make the arithmetic clean, not a claim about any real programme; the qualitative effect (posterior far below sensitivity whenever prevalence is low) holds across all realistic inputs.",
+      "parameters": [
+        { "name": "prevalence", "value": 0.02, "unit": "share of cohort", "marking": "illustrative modeling parameter" },
+        { "name": "sensitivity", "value": 0.90, "unit": "P(positive | disease)", "marking": "illustrative modeling parameter" },
+        { "name": "specificity", "value": 0.95, "unit": "P(negative | no disease)", "marking": "illustrative modeling parameter" }
+      ],
+      "linkedTopics": ["p1-conditional-bayes", "p1-total-probability"],
+      "linkedLabs": ["lab-p1-bayes-clinic"],
+      "linkedProblems": ["q-p1-01", "q-p1-02", "q-p1-05"],
+      "tone": "understated"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-p1-base-rate",
+      "name": "Base-rate neglect (the conditioning fallacy)",
+      "scenario": "You are told a test is \"90% accurate\" and it comes back positive. Intuition reports a 90% chance of disease. The trap: 90% is P(positive | disease) — the sensitivity — while the decision needs P(disease | positive). The two are different conditional probabilities in opposite directions, and the gap between them is governed by the base rate (prevalence). With prevalence 2%, specificity 95%, sensitivity 90%, the true posterior is 26.9%. The same test at 10% prevalence yields 66.7%, and at 0.1% prevalence only 1.8%: identical machine, radically different meaning.",
+      "parameters": [
+        { "name": "prevalence", "value": 0.02, "unit": "share", "marking": "illustrative modeling parameter" },
+        { "name": "sensitivity", "value": 0.90, "unit": "P(+ | D)", "marking": "illustrative modeling parameter" },
+        { "name": "specificity", "value": 0.95, "unit": "P(− | no D)", "marking": "illustrative modeling parameter" }
+      ],
+      "labId": "lab-p1-bayes-clinic",
+      "derivation": "Apply Bayes with the law of total probability as the denominator. $P(+) = P(+ \\mid D)P(D) + P(+ \\mid \\bar{D})P(\\bar{D}) = 0.90 \\times 0.02 + 0.05 \\times 0.98 = 0.067$. The numerator keeps only the diseased branch: $P(+ \\cap D) = 0.018$. So $P(D \\mid +) = 0.018/0.067 = 0.268657$. In the simulation of 100,000 adults (seed 20260101), 6,630 test positive and only 1,800 of those are true cases — the estimate lands at 0.2683, within Monte-Carlo noise of the exact value. The structural lesson: when one class is 49× larger (98,000 vs 2,000), even a small per-member error rate in the large class produces a large absolute pool that swamps the signal. Posterior = (prior × likelihood) re-weighted; no denominator, no inference.",
+      "selfcheck": {
+        "question": "Prevalence drops to 0.1% while sensitivity/specificity stay 0.90/0.95. What is P(disease | positive), as a percentage to two decimals?",
+        "answer": "1.77% (0.0177)",
+        "hint": "Numerator 0.9 × 0.001 = 0.0009; denominator 0.0009 + 0.05 × 0.999 = 0.05085."
+      },
+      "links": ["p1-conditional-bayes", "p1-total-probability"]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-p1-bayes-clinic",
+      "title": "Clinic screening simulation: PPV from 100,000 adults",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260101); fixed for reproducibility across runs and devices",
+      "sampleSize": 100000,
+      "estimator": "PPV = share of diseased among test-positives, compared with the exact Bayes posterior 0.268657",
+      "observe": "The estimate converges to ~0.269 as N grows — never toward the sensitivity 0.90. Watch the false-positive pool (≈4,900) dwarf the true-positive pool (≈1,800); increase N by 10× and the estimate's spread shrinks by ~10× (√N law).",
+      "codePath": "labs/lab-p1-bayes-clinic.py",
+      "expectedOutput": "simulated 100000 adults (seed 20260101)\ntest-positives: 6630 (6.6% of cohort)\ntrue positives among them: 1800  |  false positives: 4830\nestimated PPV P(D|+): 0.268326\nexact     PPV P(D|+): 0.268657  (26.87%)\nexact     NPV P(no D|-): 0.997856  (99.79%)\nobserved: PPV is ~0.3x smaller than the sensitivity — the base rate dominates.",
+      "trap": true
+    },
+    {
+      "id": "lab-p1-birthday",
+      "title": "Shared birthdays in a 40-person cohort",
+      "packages": ["numpy"],
+      "seedPolicy": "numpy.random.default_rng(20260102); fixed",
+      "sampleSize": "20000 cohorts × 40 people",
+      "estimator": "P(at least one shared birthday) = fraction of simulated cohorts containing a repeat",
+      "observe": "Converges to the analytic 0.89123 — intuition's \"about 40/365 ≈ 11%\" is off by 8×. As cohort size n grows, the probability saturates toward 1 very fast (already 0.507 at n=23).",
+      "codePath": "labs/lab-p1-birthday.py",
+      "expectedOutput": "simulated 20000 cohorts of 40 (seed 20260102)\nestimated P(>=1 shared birthday) = 0.89070\nanalytic value                   = 0.89123\nnaive guess n/365                = 0.1096 — off by a factor of ~8"
+    }
+  ],
+  "bankRef": "bank/phase-01.problems.json"
+}

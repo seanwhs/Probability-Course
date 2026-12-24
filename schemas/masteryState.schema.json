@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://probability-portal.local/schemas/masteryState.schema.json",
+  "title": "Mastery state (localStorage pp:mastery:v1) and export envelope",
+  "description": "Local-only mastery tracking. Storage form: the `data` object stored JSON-serialized under the single localStorage key `pp:mastery:v1`. Export form: the full envelope produced by mastery.js export(); import() validates `schema` and merges `data`. No network calls are made at any point.",
+  "type": "object",
+  "required": ["schema", "exportedAt", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "pp.mastery.v1" },
+    "exportedAt": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T" },
+    "data": { "$ref": "#/definitions/masteryData" }
+  },
+  "definitions": {
+    "counter": {
+      "type": "object",
+      "required": ["attempts", "correct"],
+      "additionalProperties": false,
+      "properties": {
+        "attempts": { "type": "integer", "minimum": 0 },
+        "correct": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "topicState": {
+      "type": "object",
+      "required": ["visited", "selfCheck"],
+      "additionalProperties": false,
+      "properties": {
+        "visited": { "type": "boolean" },
+        "selfCheck": { "$ref": "#/definitions/counter" }
+      }
+    },
+    "labState": {
+      "type": "object",
+      "required": ["completed", "runs"],
+      "additionalProperties": false,
+      "properties": {
+        "completed": { "type": "boolean" },
+        "runs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "phaseState": {
+      "type": "object",
+      "required": ["visited", "lastSeen", "topics", "labs"],
+      "additionalProperties": false,
+      "properties": {
+        "visited": { "type": "boolean" },
+        "lastSeen": { "type": ["string", "null"], "description": "ISO-8601 timestamp of last visit, null if never." },
+        "topics": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/topicState" }
+        },
+        "labs": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/labState" }
+        }
+      }
+    },
+    "masteryData": {
+      "type": "object",
+      "required": ["version", "phases"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": 1 },
+        "phases": {
+          "type": "object",
+          "required": ["p1", "p2", "p3", "p4", "p5", "p6"],
+          "additionalProperties": false,
+          "patternProperties": { "^p[1-6]$": { "$ref": "#/definitions/phaseState" } }
+        }
+      }
+    }
+  }
+}
